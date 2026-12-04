@@ -14,7 +14,7 @@
 | Alt + F | 全螢幕 |
 | Alt + M | 最小化 |
 | Alt + Shift + Q | 關閉視窗 |
-| Alt + Enter | 開 cmd |
+| Alt + Enter | 開 Windows Terminal |
 
 ## 大小
 | 按鍵 | 動作 |
