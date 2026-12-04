@@ -1,0 +1,49 @@
+# tiling-wm-eval
+
+GlazeWM + Zebar 的個人設定與評估紀錄（Windows 11，單一 1920×1080 螢幕）。
+
+## 設定檔同步方向（最重要）
+
+repo 裡的檔案是**複本**，程式實際讀的是 `%USERPROFILE%\.glzr\`：
+
+| repo | 實際位置 |
+|---|---|
+| `glazewm/config.yaml` | `%USERPROFILE%\.glzr\glazewm\config.yaml` |
+| `zebar/my-bar/*` | `%USERPROFILE%\.glzr\zebar\my-bar\*` |
+| `zebar/settings.json` | `%USERPROFILE%\.glzr\zebar\settings.json` |
+
+流程：改實際檔案 → 套用並驗證 → 複製回 repo → 使用者要求時才 commit / push。
+commit 前用 `diff -q` 確認兩邊一致。
+
+## 套用與驗證
+
+- CLI：`C:\Program Files\glzr.io\GlazeWM\cli\glazewm.exe`
+- 重新載入：`glazewm.exe command wm-reload-config`（回傳 success 不代表規則如預期，要再查）
+- 查視窗狀態：`glazewm.exe query windows`（看 `processName` / `title` / `state.type`）
+- 查排版樹：`glazewm.exe query workspaces`
+- 改 Zebar 後要重啟 `zebar.exe`（kill 後重新啟動）
+- 測試排版時在空的 workspace（例如 9）開 `conhost.exe cmd /k title XXX` 測試視窗，測完關掉並切回原 workspace；會改動使用者畫面的測試先告知
+
+## window_rules 結構
+
+1. 手寫規則：浮動清單、VS 強制平鋪、遊戲 ignore
+2. `# >>> komorebi-community-rules` ～ `# <<<`：由 `tools/komorebi_to_glazewm.py` 產生，**不要手改**
+   - 來源：LGUG2Z/komorebi-application-specific-configuration（MIT）的 `applications.json`
+   - 要排除規則改腳本的 `EXCLUDE` / `EXCLUDE_RULES` 後重新產生
+
+規則比對用的是 process name（不含 `.exe`）；新增前先查實際程序名稱，不要猜。
+
+## 已知行為與坑
+
+- GlazeWM 會在**視窗標題改變時重新套用規則**。VS 啟動視窗會被 GlazeWM 判定為浮動，靠 `devenv` + 標題 ` - Microsoft Visual Studio$` 的 `set-tiling` 規則在載入方案後改回平鋪。
+- 社群規則中 Fork 的 ignore 已排除：本機 Fork 主視窗標題就是 `Fork`，會被整個忽略。
+- 社群規則中以英文標題比對的（如 `Calculator`、`Control Panel`）在中文介面不會生效。
+- 社群規則忽略類別 `#32770`（標準對話框）：主視窗是對話框形式的工控小工具也會被忽略、無法平鋪。
+- 輸入法切換快捷鍵是 `Alt+Shift`，與 GlazeWM 的 `Alt+Shift+X` 綁定共用修飾鍵，留意誤切。
+- `focus_follows_cursor: true` 仍在試用觀察中。
+
+## 不放進 repo
+
+- 原始對話匯出檔（含 claude.ai 連結）
+- `config.default.yaml`、`settings.starter.json`（原始預設的本機備份）
+- `applications.json`（已在 `.gitignore`）
