@@ -157,12 +157,472 @@ window_rules:
       - window_process: { equals: 'POWERPNT' }
         window_class: { not_regex: 'PPTFrameClass' }
 
-  # 自訂：浮動視窗多的 3D / EDA 軟體整個改為浮動，避免對話框被平鋪
+  # 自訂：不適合平鋪的程式整個改為浮動（避免工具視窗、對話框、固定尺寸視窗被平鋪）
   - commands: ['set-floating']
     match:
       - window_process: { equals: 'blender' }
       - window_process: { regex: 'UnrealEditor.*' }
       - window_process: { regex: '(?i)ltspice.*' }
+      - window_process: { equals: 'LINE' }
+      # Microsoft Office（含新版 Outlook: olk）
+      - window_process: { regex: '(?i)^(WINWORD|EXCEL|POWERPNT|OUTLOOK|olk|ONENOTE|MSACCESS|MSPUB|VISIO|WINPROJ)$' }
+      # Adobe
+      - window_process: { regex: '(?i)^(Photoshop|Illustrator|AfterFX|Adobe Premiere Pro|Adobe Media Encoder|InDesign|Acrobat|AcroRd32|Lightroom|Animate|Adobe Audition|Adobe Bridge|Creative Cloud)$' }
+      # 3D / CAD
+      - window_process: { regex: '(?i)^(FreeCAD|Plasticity|eDrawings|EModelViewer|Substance Designer|Substance Painter)$' }
+      # 工控 / 機器人 / 視覺
+      - window_process: { regex: '(?i)^(ROBOGUIDECore|ROBOGUIDEVirtualTP|ASDA_Soft|LedCenterM|MVS)$' }
+      # 遠端桌面 / VM
+      - window_process: { regex: '(?i)^(AnyDesk|DeskIn|vncviewer|VirtualBox|VirtualBoxVM)$' }
+      # 小工具 / 固定尺寸
+      - window_process: { regex: '(?i)^(lghub|NVIDIA app|RadeonSoftware|WiseCare365|RevoUninPro|rpi-imager|IPMsg|fdm|PotPlayerMini64)$' }
+      - window_process: { regex: '(?i)^cheatengine' }
+      # MATLAB / OBS
+      - window_process: { regex: '(?i)^(MATLAB|obs64)$' }
+      # 遊戲平台
+      - window_process: { regex: '(?i)^(steam|steamwebhelper|EpicGamesLauncher|EADesktop|UbisoftConnect)$' }
+
+  # 自訂：Visual Studio 主視窗（標題含方案名稱後）強制平鋪
+  # VS 啟動時視窗被 GlazeWM 判定為浮動，標題變成「<方案> - Microsoft Visual Studio」時再改回平鋪
+  - commands: ['set-tiling']
+    match:
+      - window_process: { equals: 'devenv' }
+        window_title: { regex: ' - Microsoft Visual Studio$' }
+
+  # 自訂：遊戲與覆蓋層完全不管理
+  - commands: ['ignore']
+    match:
+      - window_process: { regex: '(?i)^(forzahorizon6|Watch_Dogs)$' }
+      - window_process: { equals: 'NVIDIA Overlay' }
+
+  # >>> komorebi-community-rules (generated, do not edit by hand)
+  - commands: ['ignore']
+    match:
+      # 1Password
+      - window_process: { regex: '(?i)^1Password$' }
+      # Ableton Live
+      - window_class: { regex: '^AbletonVstPlugClass|AbletonVstPlugClass$' }
+      # Ableton Live
+      - window_class: { regex: '^Vst3PlugWindow|Vst3PlugWindow$' }
+      # Ableton Live
+      - window_class: { equals: 'Ableton Live Window Class' }
+        window_title: { not_regex: 'Ableton' }
+      # Adobe Photoshop
+      - window_class: { equals: 'PSDialogBox' }
+      # Adobe Premiere Pro
+      - window_class: { equals: 'DroverLord - Window Class' }
+      # Affinity Designer 2
+      - window_process: { regex: '(?i)^Designer$' }
+      # Affinity Photo 2
+      - window_process: { regex: '(?i)^Photo$' }
+      # Affinity Publisher 2
+      - window_process: { regex: '(?i)^Publisher$' }
+      # Amazon Chime
+      - window_title: { regex: 'Meeting Controls$' }
+      # Arc Browser
+      - window_title: { equals: 'Arc picture in picture' }
+      # Arc Browser
+      - window_title: { equals: 'Arc extension popup' }
+      # AutoDesk AutoCAD Suite
+      - window_class: { regex: 'Afx:' }
+        window_process: { regex: '(?i)^acad$' }
+      # AutoDesk AutoCAD Suite
+      - window_class: { regex: '^HwndWrapper\[DefaultDomain' }
+        window_process: { regex: '(?i)^acad$' }
+      # AutoDesk AutoCAD Suite
+      - window_class: { regex: '^WindowsForms10\.Window' }
+        window_process: { regex: '(?i)^acad$' }
+      # AutoHotkey
+      - window_title: { regex: '^Window Spy' }
+      # AutoHotkey
+      - window_process: { regex: '(?i)^AutoHotkeyUX$' }
+      # Balabolka
+      - window_process: { regex: '(?i)^balabolka$' }
+        window_class: { not_equals: 'TBalabolkaForm' }
+      # Bloxstrap
+      - window_process: { regex: '(?i)^Bloxstrap$' }
+      # Browser Tamer
+      - window_process: { regex: '(?i)^bt$' }
+      # Calculator
+      - window_title: { equals: 'Calculator' }
+      # Citrix Receiver
+      - window_process: { regex: '(?i)^SelfService$' }
+      # CLion
+      - window_class: { equals: 'SunAwtDialog' }
+      # CopyQ
+      - window_process: { regex: '(?i)^copyq$' }
+      # Core Temp
+      - window_process: { regex: '(?i)^Core Temp$' }
+      # Credential Manager UI Host
+      - window_process: { regex: '(?i)^CredentialUIBroker$' }
+      # Dell Display Manager
+      - window_process: { regex: '(?i)^DDM$' }
+      # Delphi applications
+      - window_class: { regex: '^TApplication|TApplication$' }
+      # Delphi applications
+      - window_class: { regex: '^TWizardForm|TWizardForm$' }
+      # DesktopMate
+      - window_process: { regex: '(?i)^DesktopMate$' }
+      # Dropbox
+      - window_process: { regex: '(?i)^Dropbox$' }
+      # Electrum
+      - window_title: { equals: 'Create/Restore wallet' }
+      # Elephicon
+      - window_process: { regex: '(?i)^Elephicon$' }
+      # Elgato Camera Hub
+      - window_process: { regex: '(?i)^Camera Hub$' }
+      # Elgato Control Center
+      - window_process: { regex: '(?i)^ControlCenter$' }
+      # Elgato Wave Link
+      - window_process: { regex: '(?i)^WaveLink$' }
+      # f.lux
+      - window_process: { regex: '(?i)^flux$' }
+      # FreeTube
+      - window_process: { regex: '(?i)^FreeTube$' }
+        window_title: { equals: 'Picture in picture' }
+      # GitHub Credential Manager
+      - window_process: { regex: '(?i)^git-credential-manager$' }
+      # GOG Galaxy
+      - window_class: { regex: '^Chrome_RenderWidgetHostHWND|Chrome_RenderWidgetHostHWND$' }
+      # GoLand
+      - window_class: { equals: 'SunAwtDialog' }
+      # Google Drive
+      - window_process: { regex: '(?i)^GoogleDriveFS$' }
+      # Google Earth Pro
+      - window_class: { equals: 'Qt5QWindowToolSaveBits' }
+        window_process: { regex: '(?i)^googleearth$' }
+      # Google Earth Pro
+      - window_class: { equals: 'Qt5QWindowIcon' }
+        window_title: { not_equals: 'Google Earth Pro' }
+        window_process: { regex: '(?i)^googleearth$' }
+      # Guitar Rig 7
+      - window_process: { regex: '(?i)^Guitar Rig 7$' }
+      # Hammer
+      - window_process: { regex: '(?i)^hammer$' }
+        window_class: { regex: '^Afx:' }
+      # HxD
+      - window_process: { regex: '(?i)^HxD$' }
+        window_class: { equals: 'TFormHexView' }
+      # IntelliJ IDEA
+      - window_class: { equals: 'SunAwtDialog' }
+      # JetBrains Client
+      - window_class: { equals: 'SunAwtDialog' }
+      # Keyviz
+      - window_process: { regex: '(?i)^keyviz$' }
+      # komorebi-bar
+      - window_process: { regex: '(?i)^komorebi-bar$' }
+      # komorebi-gui
+      - window_process: { regex: '(?i)^komorebi-gui$' }
+      # Lens
+      - window_process: { regex: '(?i)^Lens$' }
+        window_title: { equals: 'Loading' }
+      # LibreCAD
+      - window_title: { not_regex: '^LibreCAD' }
+        window_process: { regex: '(?i)^LibreCAD$' }
+      # Logi Bolt
+      - window_process: { regex: '(?i)^LogiBolt$' }
+      # Logitech Options
+      - window_process: { regex: '(?i)^LogiOptionsUI$' }
+      # LogiTune
+      - window_process: { regex: '(?i)^LogiTune$' }
+      # MaxxAudioPro
+      - window_process: { regex: '(?i)^ApplicationFrameHost$' }
+        window_title: { equals: 'MaxxAudioPro' }
+      # Microsoft Active Accessibility
+      - window_class: { regex: '^#32770|#32770$' }
+      # Microsoft Edge
+      - window_process: { regex: '(?i)^msedge$' }
+        window_class: { equals: 'Chrome_WidgetWin_2' }
+      # Microsoft Excel
+      - window_class: { regex: '^_WwB|_WwB$' }
+      # Microsoft Outlook
+      - window_class: { regex: '^_WwB|_WwB$' }
+      # Microsoft Outlook
+      - window_class: { equals: 'MsoSplash' }
+      # Microsoft PC Manager
+      - window_process: { regex: '(?i)^MSPCManager$' }
+      # Microsoft PowerPoint
+      - window_class: { regex: '^_WwB|_WwB$' }
+      # Microsoft Teams classic
+      - window_title: { regex: '^Microsoft Teams Notification|Microsoft Teams Notification$' }
+      # Microsoft Teams classic
+      - window_title: { regex: '^Microsoft Teams Call|Microsoft Teams Call$' }
+      # Microsoft Terminal Services Client
+      - window_class: { equals: 'OPContainerClass' }
+      # Microsoft Terminal Services Client
+      - window_class: { equals: 'IHWindowClass' }
+      # Microsoft Word
+      - window_class: { regex: '^_WwB|_WwB$' }
+      # Mod Organizer 2
+      - window_process: { regex: '(?i)^ModOrganizer$' }
+        window_title: { equals: 'Extracting files' }
+      # Mozilla Firefox
+      - window_class: { equals: 'MozillaDialogClass' }
+      # Mozilla Firefox
+      - window_class: { regex: '^MozillaTaskbarPreviewClass|MozillaTaskbarPreviewClass$' }
+      # Mozilla Firefox
+      - window_title: { equals: 'Picture-in-Picture' }
+        window_process: { regex: '(?i)^firefox$' }
+      # NohBoard
+      - window_process: { regex: '(?i)^NohBoard$' }
+      # Notion
+      - window_title: { equals: 'Notion - Command Search' }
+      # OneDrive
+      - window_class: { regex: '^OneDriveReactNativeWin32WindowClass|OneDriveReactNativeWin32WindowClass$' }
+      # paint.net
+      - window_process: { regex: '(?i)^paintdotnet$' }
+      # Paradox Launcher
+      - window_process: { regex: '(?i)^Paradox Launcher$' }
+      # PAYDAY 2
+      - window_process: { regex: '(?i)^payday2_win32_release$' }
+      # PhpStorm
+      - window_class: { equals: 'SunAwtDialog' }
+      # pinentry
+      - window_process: { regex: '(?i)^pinentry$' }
+      # Playnite
+      - window_process: { regex: '(?i)^Playnite\.FullscreenApp$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.ColorPickerUI$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.CropAndLock$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.ImageResizer$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.Peek\.UI$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.PowerLauncher$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.PowerAccent$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.AdvancedPaste$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.FileLocksmithUI$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^PowerToys\.QuickAccess$' }
+      # PowerToys
+      - window_process: { regex: '(?i)^Microsoft\.CmdPal\.UI$' }
+      # Process Hacker
+      - window_process: { regex: '(?i)^ProcessHacker$' }
+      # PyCharm
+      - window_class: { equals: 'SunAwtDialog' }
+      # qBittorrent
+      - window_process: { regex: '(?i)^qbittorrent$' }
+        window_title: { equals: 'Exiting qBittorrent' }
+      # QQ
+      - window_title: { regex: '^图片查看器|图片查看器$' }
+      # QQ
+      - window_title: { regex: '^群聊的聊天记录|群聊的聊天记录$' }
+      # QQ
+      - window_title: { regex: '^语音通话|语音通话$' }
+      # QuickLook
+      - window_process: { regex: '(?i)^QuickLook$' }
+      # RepoZ
+      - window_process: { regex: '(?i)^RepoZ$' }
+      # Rider
+      - window_class: { equals: 'SunAwtDialog' }
+      # Rider
+      - window_title: { regex: '^PopupMessageWindow|PopupMessageWindow$' }
+      # RustRover
+      - window_class: { equals: 'SunAwtDialog' }
+      # Sideloadly
+      - window_process: { regex: '(?i)^sideloadly$' }
+      # Slack
+      - window_class: { regex: '^Chrome_RenderWidgetHostHWND|Chrome_RenderWidgetHostHWND$' }
+      # Smart Install Maker
+      - window_class: { regex: '^obj_App|obj_App$' }
+      # Smart Install Maker
+      - window_class: { regex: '^obj_Form|obj_Form$' }
+      # SnippingTool
+      - window_process: { regex: '(?i)^SnippingTool$' }
+      # Steam
+      - window_process: { regex: '(?i)^steamwebhelper$' }
+        window_title: { not_equals: 'Steam' }
+      # Steam Beta
+      - window_title: { regex: '^notificationtoasts_|notificationtoasts_$' }
+      # System Informer
+      - window_process: { regex: '(?i)^SystemInformer$' }
+      # SystemSettings
+      - window_class: { regex: '^Shell_Dialog|Shell_Dialog$' }
+      # Task Manager
+      - window_class: { regex: '^TaskManagerWindow|TaskManagerWindow$' }
+      # TeraCopy
+      - window_process: { regex: '(?i)^TeraCopy$' }
+      # Total Commander
+      - window_class: { equals: 'TDLG2FILEACTIONMIN' }
+      # Total Commander
+      - window_class: { equals: 'TFindFile' }
+      # Total Commander
+      - window_class: { equals: 'TLister' }
+      # Total Commander
+      - window_class: { equals: 'TCHANGETREEDLG' }
+      # Total Commander
+      - window_class: { equals: 'TCONNECT' }
+      # Total Commander
+      - window_class: { equals: 'TSEARCHTEXT' }
+      # TouchCursor
+      - window_process: { regex: '(?i)^tcconfig$' }
+      # ueli
+      - window_process: { regex: '(?i)^ueli$' }
+      # Unity
+      - window_class: { equals: 'UnityWndClass' }
+      # Unreal Engine
+      - window_class: { equals: 'UnrealWindow' }
+      # Unreal Engine
+      - window_title: { equals: 'SplashScreenGuard' }
+      # visio
+      - window_class: { equals: 'VISIOS' }
+      # visio
+      - window_class: { equals: 'VISIOQ' }
+      # Visual Studio
+      - window_process: { regex: '(?i)^VsDebugConsole$' }
+      # Visual Studio
+      - window_process: { regex: '(?i)^iisexpresstray$' }
+        window_class: { regex: '^WindowsForms10\.Window' }
+      # Visual Studio
+      - window_title: { equals: 'WindowsFormsParkingWindow' }
+      # Visual Studio
+      - window_process: { regex: '(?i)^devenv$' }
+        window_title: { equals: 'Move files to a new location?' }
+      # Visual Studio
+      - window_process: { regex: '(?i)^ServiceHub\.ThreadedWaitDialog$' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'Open URL' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'About' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { regex: 'Preferences' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'Adjustments and Effects' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'Open Media' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'Current Media Information' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'Messages' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'VLC media player updates' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'Help' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'Plugins and extensions' }
+      # VLC
+      - window_process: { regex: '(?i)^vlc$' }
+        window_title: { equals: 'Building font cache' }
+      # WebStorm
+      - window_class: { equals: 'SunAwtDialog' }
+      # WeChat
+      - window_class: { equals: 'WeChatLoginWndForPC' }
+      # WeChat
+      - window_class: { equals: 'FileListMgrWnd' }
+      # WeChat
+      - window_class: { equals: 'CWebviewControlHostWnd' }
+      # WeChat
+      - window_class: { equals: 'ChatWnd' }
+      # WeChat
+      - window_class: { equals: 'EmotionTipWnd' }
+      # WeChat
+      - window_class: { equals: 'ChatContactMenu' }
+      # WeChat
+      - window_process: { regex: '(?i)^WeChatAppEx$' }
+      # Windows Explorer
+      - window_class: { equals: 'NativeHWNDHost' }
+      # Windows Explorer
+      - window_class: { regex: '^OperationStatusWindow|OperationStatusWindow$' }
+      # Windows Explorer
+      - window_title: { regex: '^Control Panel|Control Panel$' }
+      # Windows Installer
+      - window_process: { regex: '(?i)^msiexec$' }
+      # Windows Installer
+      - window_class: { equals: 'MsiDialogCloseClass' }
+      # Windows Subsystem for Android
+      - window_class: { regex: '^android\(splash\)|android\(splash\)$' }
+      # Windows Update Standalone Installer
+      - window_process: { regex: '(?i)^wusa$' }
+      # WinZip (32-bit)
+      - window_process: { regex: '(?i)^winzip32$' }
+      # WinZip (64-bit)
+      - window_process: { regex: '(?i)^winzip64$' }
+      # Wox
+      - window_title: { regex: '^Hotkey sink|Hotkey sink$' }
+      # Zebar
+      - window_process: { regex: '(?i)^zebar$' }
+      # Zen Browser
+      - window_class: { equals: 'MozillaDialogClass' }
+      # Zen Browser
+      - window_class: { regex: '^MozillaTaskbarPreviewClass|MozillaTaskbarPreviewClass$' }
+      # Zen Browser
+      - window_title: { equals: 'Picture-in-Picture' }
+        window_process: { regex: '(?i)^zen$' }
+      # Zoom
+      - window_process: { regex: '(?i)^Zoom$' }
+  - commands: ['set-floating']
+    match:
+      # Anki
+      - window_process: { regex: '(?i)^Anki$' }
+        window_title: { not_regex: '- Anki$' }
+      # Barrier
+      - window_process: { regex: '(?i)^barrier$' }
+      # Battlestate Games Launcher
+      - window_process: { regex: '(?i)^BsgLauncher$' }
+      # Blender
+      - window_process: { regex: '(?i)^blender$' }
+        window_title: { not_regex: 'Blender' }
+      # Clumsy
+      - window_process: { regex: '(?i)^clumsy$' }
+      # FreeCAD
+      - window_process: { regex: '(?i)^freecad$' }
+        window_class: { equals: 'Qt51515QWindowIcon' }
+      # GIMP
+      - window_process: { regex: '^gimp' }
+        window_title: { equals: 'About GIMP' }
+      # Line
+      - window_process: { regex: '(?i)^LineMediaPlayer$' }
+      # MicMute
+      - window_process: { regex: '(?i)^MicMute$' }
+      # Microsoft IME Pad
+      - window_process: { regex: '(?i)^IMEPADSV$' }
+      # Microsoft SQL Server Management Studio
+      - window_process: { regex: '(?i)^Ssms$' }
+        window_class: { regex: '^WindowsForms10\.Window\.8\.app' }
+      # MOTU M-Series
+      - window_process: { regex: '(?i)^MOTUMSeries$' }
+      # Prime95
+      - window_process: { regex: '(?i)^prime95$' }
+      # Prism Launcher
+      - window_process: { regex: '(?i)^prismlauncher$' }
+        window_title: { regex: '- Prism Launcher' }
+      # QGIS
+      - window_process: { regex: '(?i)^qgis-bin$' }
+        window_title: { not_regex: 'QGIS' }
+      # QGIS
+      - window_process: { regex: '(?i)^qgis-ltr-bin$' }
+        window_title: { not_regex: 'QGIS' }
+      # Steam
+      - window_process: { regex: '(?i)^steam$' }
+        window_class: { equals: 'BootstrapUpdateUIClass' }
+      # Unreal Editor
+      - window_process: { regex: '(?i)^UnrealEditor$' }
+        window_title: { not_regex: '- Unreal Editor$' }
+      # Visual Studio
+      - window_process: { regex: '(?i)^devenv$' }
+        window_title: { equals: 'QuickWatch' }
+      # Visual Studio
+      - window_process: { regex: '(?i)^devenv$' }
+        window_title: { not_regex: ' - Microsoft Visual Studio' }
+      # Visual Studio
+      - window_process: { regex: '(?i)^DevHub$' }
+        window_class: { equals: 'ThreadedWaitDialog' }
+  # <<< komorebi-community-rules
 
 binding_modes:
   # When enabled, the focused window can be resized via arrow keys or HJKL.

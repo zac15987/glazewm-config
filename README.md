@@ -17,11 +17,26 @@ Windows 平鋪視窗管理器評估與 GlazeWM 個人設定。
 
 - `glazewm/config.yaml`：GlazeWM 設定檔（對應 `%USERPROFILE%\.glzr\glazewm\config.yaml`）
 - `glazewm-cheatsheet.md`：快捷鍵速查
+- `tools/komorebi_to_glazewm.py`：把 komorebi 社群規則轉成 GlazeWM window_rules
 
 ## 相對預設的修改
 
 - 間距全部 0，上方保留 40px 給 Zebar
-- Blender / UnrealEditor / LTspice 一律浮動
+- 浮動：3D/CAD（Blender、UE5、FreeCAD…）、EDA（LTspice）、Office、Adobe、工控/視覺、遠端桌面/VM、小工具、MATLAB、OBS、LINE、遊戲平台
+- 強制平鋪：Visual Studio 主視窗（GlazeWM 會把 VS 啟動時的視窗判定為浮動）
+- 忽略：遊戲（Forza Horizon 6、Watch_Dogs）、NVIDIA Overlay
+- 完整清單見 `glazewm/config.yaml` 的 window_rules
+- 社群通用規則：由 [komorebi-application-specific-configuration](https://github.com/LGUG2Z/komorebi-application-specific-configuration)（MIT）轉換而來，約 190 條，主要針對各程式的對話框、啟動畫面、浮動工具視窗
+
+## 更新社群通用規則
+
+```bash
+curl -sL https://raw.githubusercontent.com/LGUG2Z/komorebi-application-specific-configuration/master/applications.json -o applications.json
+python tools/komorebi_to_glazewm.py applications.json "$USERPROFILE/.glzr/glazewm/config.yaml"
+```
+
+腳本只會改寫 `# >>> komorebi-community-rules` 到 `# <<<` 之間的區塊，手寫的規則不受影響。
+不適用的規則放在腳本的 `EXCLUDE`（目前排除 Fork，因為它會讓 Fork 主視窗被忽略）。
 - `cursor_jump.trigger: window_focus`
 - `focus_follows_cursor: true`（試用中）
 

@@ -42,4 +42,4 @@
 ## 檔案位置
 - 設定檔：`%USERPROFILE%\.glzr\glazewm\config.yaml`
 - 原始預設：`%USERPROFILE%\.glzr\glazewm\config.default.yaml`
-- 自訂內容：間距 0（上方 40px 留給 Zebar）；Blender / UnrealEditor / LTspice 強制浮動；工作列自動隱藏；cursor_jump = window_focus（鍵盤切焦點時游標跟著跳）；focus_follows_cursor = true（試用中）
+- 自訂內容：間距 0（上方 40px 留給 Zebar）；不適合平鋪的程式強制浮動、遊戲與 NVIDIA Overlay 忽略（清單見 config.yaml window_rules）；工作列自動隱藏；cursor_jump = window_focus（鍵盤切焦點時游標跟著跳）；focus_follows_cursor = true（試用中）
