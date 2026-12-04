@@ -17,6 +17,8 @@ Windows 平鋪視窗管理器評估與 GlazeWM 個人設定。
 
 - `glazewm/config.yaml`：GlazeWM 設定檔（對應 `%USERPROFILE%\.glzr\glazewm\config.yaml`）
 - `glazewm-cheatsheet.md`：快捷鍵速查
+- `zebar/my-bar/`：自訂 Zebar 狀態列（基於 glzr-io.starter 的 with-glazewm，加上輸入法顯示），對應 `%USERPROFILE%\.glzr\zebar\my-bar\`
+- `zebar/settings.json`：Zebar 啟動設定（使用 my-bar）
 - `tools/komorebi_to_glazewm.py`：把 komorebi 社群規則轉成 GlazeWM window_rules
 
 ## 相對預設的修改
@@ -45,6 +47,8 @@ python tools/komorebi_to_glazewm.py applications.json "$USERPROFILE/.glzr/glazew
 ```powershell
 winget install --id glzr-io.glazewm -e
 Copy-Item .\glazewm\config.yaml "$env:USERPROFILE\.glzr\glazewm\config.yaml" -Force
+Copy-Item .\zebar\my-bar "$env:USERPROFILE\.glzr\zebar\my-bar" -Recurse -Force
+Copy-Item .\zebar\settings.json "$env:USERPROFILE\.glzr\zebar\settings.json" -Force
 ```
 
 Windows 端另外設定：
