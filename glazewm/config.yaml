@@ -166,8 +166,8 @@ window_rules:
       - window_process: { equals: 'LINE' }
       # Microsoft Office（含新版 Outlook: olk）
       - window_process: { regex: '(?i)^(WINWORD|EXCEL|POWERPNT|OUTLOOK|olk|ONENOTE|MSACCESS|MSPUB|VISIO|WINPROJ)$' }
-      # Adobe
-      - window_process: { regex: '(?i)^(Photoshop|Illustrator|AfterFX|Adobe Premiere Pro|Adobe Media Encoder|InDesign|Acrobat|AcroRd32|Lightroom|Animate|Adobe Audition|Adobe Bridge|Creative Cloud)$' }
+      # Adobe（Acrobat 不列入：閱讀 PDF 適合平鋪）
+      - window_process: { regex: '(?i)^(Photoshop|Illustrator|AfterFX|Adobe Premiere Pro|Adobe Media Encoder|InDesign|Lightroom|Animate|Adobe Audition|Adobe Bridge|Creative Cloud)$' }
       # 3D / CAD
       - window_process: { regex: '(?i)^(FreeCAD|Plasticity|eDrawings|EModelViewer|Substance Designer|Substance Painter)$' }
       # 工控 / 機器人 / 視覺

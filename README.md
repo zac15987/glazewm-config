@@ -17,7 +17,7 @@
   - 3D / CAD：Blender、Unreal Editor、FreeCAD、Plasticity、eDrawings、Substance
   - EDA：LTspice
   - 工控 / 機器人 / 視覺：FANUC ROBOGUIDE、Delta ASDA Soft、LedCenterM、MVS
-  - Office、Adobe（Photoshop、Illustrator、After Effects、Premiere Pro、Acrobat…）
+  - Office、Adobe（Photoshop、Illustrator、After Effects、Premiere Pro…；Acrobat 除外，維持平鋪）
   - 遠端桌面 / VM：AnyDesk、DeskIn、UltraVNC、VirtualBox
   - 其他：LINE、MATLAB、OBS、遊戲平台（Steam、Epic、EA、Ubisoft）、常見小工具
 - **忽略規則**：遊戲（無邊框視窗會被平鋪）、NVIDIA Overlay。

@@ -5,6 +5,7 @@
 ## 2026-12-05
 
 ### Changed
+- **GlazeWM**：Adobe Acrobat 從浮動清單移除，改為平鋪（方便與其他視窗並排看 PDF）。
 - **Repo 改名**：`tiling-wm-eval` → `glazewm-config`（GitHub 會自動轉址，既有 clone 不受影響；可用 `git remote set-url origin git@github.com:zac15987/glazewm-config.git` 更新）。
 
 ### Added
