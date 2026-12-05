@@ -170,3 +170,20 @@ body,
 .keyboard i {
   margin-right: 4px;
 }
+
+/* 輸入法內部的中英模式標籤 */
+.keyboard .ime-mode {
+  margin-left: 4px;
+  padding: 0 4px;
+  border-radius: 2px;
+  font-size: 0.85em;
+}
+
+.keyboard .ime-mode-native {
+  background: rgb(255 255 255 / 15%);
+}
+
+.keyboard .ime-mode-alpha {
+  background: rgb(255 255 255 / 5%);
+  color: rgb(255 255 255 / 60%);
+}

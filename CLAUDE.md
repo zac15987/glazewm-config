@@ -45,6 +45,7 @@ commit 前用 `diff -q` 確認兩邊一致。
 - `focus_follows_cursor: true` 仍在試用觀察中。
 - Zebar 輸入法指示器（ime-watch）的設計與踩坑全記在 `docs/zebar-ime-indicator.md`，改之前先讀。重點：TSF active profile 是每執行緒各自的；ime-watch 靠監看父程序退出，不能靠 stdout 斷線；main.html 的 JS 語法錯誤會讓整條狀態列空白且沒有錯誤紀錄。
 - 用 bash heredoc + Python 寫入含 `\t`、`\n`、`\v` 等反斜線的內容（JS/C#、Windows 路徑）會被轉成真正的控制字元；這類修改優先用 Edit 工具，改完 grep 確認。
+- `wm-exit`（`Alt+Shift+E`）不會還原其他 workspace 上被 cloak 的視窗：它們會停在不可見（DWM cloaked=2）且重啟 GlazeWM 後也不受管理，只能關掉重開。需要重啟 GlazeWM 做測試時，先確認其他 workspace 沒有視窗；暫時停用改用 `Alt+Shift+P`。真正重開機不受影響。
 - 模擬按鍵（SendInput）無法切換輸入法，也可能在前景視窗打出亂碼；輸入法相關行為請使用者手動驗證。
 
 ## 不放進 repo

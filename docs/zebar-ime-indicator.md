@@ -1,19 +1,21 @@
 # Zebar 輸入法指示器實作紀錄
 
-在 Zebar 狀態列顯示目前的輸入法：`注`（注音）、`倉`（倉頡）、`EN`（英文鍵盤）。
-滑鼠移到圖示上會顯示完整名稱（例如 `Microsoft ChangJie`）。
+在 Zebar 狀態列顯示目前的輸入法：`注`（注音）、`倉`（倉頡）、`EN`（英文鍵盤），
+以及輸入法內部的中英模式（注音／倉頡按 `Shift` 切換）：`注 中`、`注 英`。
+滑鼠移到圖示上會顯示完整名稱（例如 `Microsoft ChangJie · 英文模式`）。
 
 ## 架構
 
 ```
-ime-watch.exe (C#, 常駐)  --stdout 逐行-->  Zebar widget (main.html)  -->  ⌨ 注
+ime-watch.exe (C#, 常駐)  --stdout 逐行-->  Zebar widget (main.html)  -->  ⌨ 注 中
    每 200ms 讀一次                         zebar.shellSpawn() 接收
 ```
 
 | 檔案 | 位置（實際） | 角色 |
 |---|---|---|
 | `tools/ime-watch/ime-watch.cs` | 編譯後放到 `%USERPROFILE%\.glzr\zebar\my-bar\ime-watch.exe` | 讀取目前輸入法並輸出 |
-| `zebar/my-bar/main.html` | `%USERPROFILE%\.glzr\zebar\my-bar\main.html` | 啟動 ime-watch、把 ID 對應成顯示文字 |
+| `zebar/my-bar/main.html` | `%USERPROFILE%\.glzr\zebar\my-bar\main.html` | 啟動 ime-watch、把 ID / 模式對應成顯示文字 |
+| `zebar/my-bar/styles.css` | `%USERPROFILE%\.glzr\zebar\my-bar\styles.css` | 中英模式標籤樣式（`.ime-mode-native` / `.ime-mode-alpha`） |
 | `zebar/my-bar/zpack.json` | `%USERPROFILE%\.glzr\zebar\my-bar\zpack.json` | `privileges.shellCommands` 允許執行 ime-watch |
 
 ## 為什麼不能只用 Zebar 的 keyboard provider
@@ -24,7 +26,7 @@ Zebar 內建 `keyboard` provider 只回傳語言代碼（`en-US`、`zh-TW`）。
 
 ## ime-watch 怎麼讀輸入法
 
-每次輪詢做兩步：
+每次輪詢做三步：
 
 1. **語言（EN / 中）**：`GetForegroundWindow` → `GetWindowThreadProcessId` → `GetKeyboardLayout(threadId)`
    取得前景視窗的 HKL。這是跨程序讀取，永遠是最新的。HKL 低 16 bit 是語言 ID，`0x0409` 就直接輸出 `hkl:04090409`。
@@ -32,17 +34,31 @@ Zebar 內建 `keyboard` provider 只回傳語言代碼（`en-US`、`zh-TW`）。
    `CLSID_TF_InputProcessorProfiles`（`33C53A50-F456-4884-B049-85FD643ECFED`），
    呼叫 `ITfInputProcessorProfileMgr::GetActiveProfile(GUID_TFCAT_TIP_KEYBOARD)` 取得 profile GUID，
    再用 `ITfInputProcessorProfiles::GetLanguageProfileDescription` 取得名稱。
+3. **輸入法內部的中英模式**：`GetGUIThreadInfo(前景執行緒)` 取得焦點控制項（沒有就用前景視窗）→
+   `ImmGetDefaultIMEWnd(焦點)` 取得預設 IME 視窗 →
+   `SendMessageTimeout(imeWnd, WM_IME_CONTROL(0x283), IMC_GETOPENSTATUS(5))`：IME 關閉視為 `alpha`；
+   開啟時再送 `IMC_GETCONVERSIONMODE(1)`，`IME_CMODE_NATIVE(0x1)` 位元為 1 → `native`（中），0 → `alpha`（英）。
+   用 `SendMessageTimeout` + `SMTO_ABORTIFHUNG`（100ms），避免前景程式卡住時拖住 ime-watch。
+   讀不到就輸出空字串，widget 只顯示輸入法、不顯示中英標籤。
 
 輸出格式（ASCII，一行一筆，Tab 分隔）：
 
 ```
-B2F9C502-1742-11D4-9790-0080C882687E	Microsoft Bopomofo
-4BDF9F03-C7D3-11D4-B2AB-0080C882687E	Microsoft ChangJie
-hkl:04090409
+<id>	<description>	<mode>
+B2F9C502-1742-11D4-9790-0080C882687E	Microsoft Bopomofo	native
+4BDF9F03-C7D3-11D4-B2AB-0080C882687E	Microsoft ChangJie	alpha
+hkl:04090409		
 ```
 
-只在變化時輸出，另外每 5 秒輸出一次（心跳）。widget 端用 `IME_LABELS`（profile GUID → 字）
-和 `HKL_LABELS`（語言 ID → 字）對應顯示文字；沒列到的輸入法顯示描述的前兩個字。
+只在變化時輸出，另外每 5 秒輸出一次（心跳）。widget 端用 `IME_LABELS`（profile GUID → 字）、
+`HKL_LABELS`（語言 ID → 字）、`MODE_LABELS`（`native` → 中、`alpha` → 英）對應顯示文字；
+沒列到的輸入法顯示描述的前兩個字。
+
+中英模式是**每個視窗（IME context）各自記錄**的，切換前景視窗時標籤會跟著該視窗的狀態改變，這是正常行為。
+部分程式不支援 `WM_IME_CONTROL` 查詢，此時只顯示輸入法、不顯示中英標籤。
+
+驗證方式：在終端機按 `Shift` 切換前後各讀一次，`IMC_GETCONVERSIONMODE` 從 `0x1` 變成 `0x0`
+（2026-12-05 實測；之後使用者確認注音、倉頡的中英切換與 `Alt+Shift` 切英文都會即時更新）。
 
 本機已知的 profile：
 

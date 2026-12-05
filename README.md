@@ -20,7 +20,7 @@ Windows 平鋪視窗管理器評估與 GlazeWM 個人設定。
 - `zebar/my-bar/`：自訂 Zebar 狀態列（基於 glzr-io.starter 的 with-glazewm，加上輸入法顯示），對應 `%USERPROFILE%\.glzr\zebar\my-bar\`
 - `zebar/settings.json`：Zebar 啟動設定（使用 my-bar）
 - `tools/komorebi_to_glazewm.py`：把 komorebi 社群規則轉成 GlazeWM window_rules
-- `tools/ime-watch/ime-watch.cs`：讀取目前輸入法（注音／倉頡／EN）給 Zebar 顯示，實作紀錄見 [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md)
+- `tools/ime-watch/ime-watch.cs`：讀取目前輸入法（注音／倉頡／EN）與輸入法內的中英模式給 Zebar 顯示，實作紀錄見 [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md)
 
 ## 相對預設的修改
 

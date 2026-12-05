@@ -1,10 +1,16 @@
 // ime-watch: prints the active input method whenever it changes, for Zebar.
 //
 // Output: one ASCII line per change (and a heartbeat every 5 s):
-//   <id>\t<description>
+//   <id>\t<description>\t<mode>
 // where <id> is a TSF profile GUID for text services (e.g. Bopomofo, ChangJie)
-// or "hkl:XXXXXXXX" for a plain keyboard layout (e.g. hkl:04090409 = en-US).
-// The widget maps <id> to a short label.
+// or "hkl:XXXXXXXX" for a plain keyboard layout (e.g. hkl:04090409 = en-US),
+// and <mode> is the IME's own Chinese/English toggle (Shift in Bopomofo):
+// "native", "alpha", or empty when unknown / not applicable.
+// The widget maps <id> and <mode> to short labels.
+//
+// <mode> comes from the foreground window's default IME window:
+// SendMessage(ImmGetDefaultIMEWnd(focus), WM_IME_CONTROL, IMC_GETCONVERSIONMODE)
+// and checks IME_CMODE_NATIVE. This works cross-process.
 //
 // TSF's active profile is per-thread: a long-lived thread without a message
 // loop never sees the user switching IMEs. So each poll:
@@ -126,11 +132,29 @@ static class Program
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hWnd, IntPtr pid);
     [DllImport("user32.dll")] static extern IntPtr GetKeyboardLayout(uint threadId);
 
+    [StructLayout(LayoutKind.Sequential)]
+    struct GUITHREADINFO
+    {
+        public int cbSize, flags;
+        public IntPtr hwndActive, hwndFocus, hwndCapture, hwndMenuOwner, hwndMoveSize, hwndCaret;
+        public int left, top, right, bottom;
+    }
+    [DllImport("user32.dll")] static extern bool GetGUIThreadInfo(uint threadId, ref GUITHREADINFO gui);
+    [DllImport("imm32.dll")] static extern IntPtr ImmGetDefaultIMEWnd(IntPtr hWnd);
+    [DllImport("user32.dll")] static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam, uint flags, uint timeout, out IntPtr result);
+
+    const uint WM_IME_CONTROL = 0x0283;
+    const int IMC_GETCONVERSIONMODE = 0x0001;
+    const int IMC_GETOPENSTATUS = 0x0005;
+    const long IME_CMODE_NATIVE = 0x0001;
+    const uint SMTO_ABORTIFHUNG = 0x0002;
+
     static string Read()
     {
-        uint tid = GetWindowThreadProcessId(GetForegroundWindow(), IntPtr.Zero);
+        IntPtr fg = GetForegroundWindow();
+        uint tid = GetWindowThreadProcessId(fg, IntPtr.Zero);
         long hkl = (long)GetKeyboardLayout(tid) & 0xFFFFFFFF;
-        string hklLine = "hkl:" + hkl.ToString("X8") + "\t";
+        string hklLine = "hkl:" + hkl.ToString("X8") + "\t\t";
 
         // Plain layouts such as en-US: no text service to look up.
         ushort lang = (ushort)(hkl & 0xFFFF);
@@ -142,7 +166,26 @@ static class Program
         t.IsBackground = true;
         t.Start();
         t.Join(1000);
-        return tip ?? hklLine;
+        if (tip == null) return hklLine;
+        return tip + "\t" + ReadMode(fg, tid);
+    }
+
+    // The IME's Chinese/English toggle for the focused control of the
+    // foreground thread: "native", "alpha", or "" if it can't be read.
+    static string ReadMode(IntPtr fg, uint tid)
+    {
+        var gui = new GUITHREADINFO();
+        gui.cbSize = Marshal.SizeOf(gui);
+        IntPtr target = GetGUIThreadInfo(tid, ref gui) && gui.hwndFocus != IntPtr.Zero ? gui.hwndFocus : fg;
+
+        IntPtr ime = ImmGetDefaultIMEWnd(target);
+        if (ime == IntPtr.Zero) return "";
+
+        IntPtr open, conv;
+        if (SendMessageTimeout(ime, WM_IME_CONTROL, (IntPtr)IMC_GETOPENSTATUS, IntPtr.Zero, SMTO_ABORTIFHUNG, 100, out open) == IntPtr.Zero) return "";
+        if (open == IntPtr.Zero) return "alpha"; // IME closed: typing goes through as English
+        if (SendMessageTimeout(ime, WM_IME_CONTROL, (IntPtr)IMC_GETCONVERSIONMODE, IntPtr.Zero, SMTO_ABORTIFHUNG, 100, out conv) == IntPtr.Zero) return "";
+        return ((long)conv & IME_CMODE_NATIVE) != 0 ? "native" : "alpha";
     }
 
     static string ReadTip(ushort lang)

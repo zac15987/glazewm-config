@@ -56,8 +56,12 @@
                 buffer = lines.pop();
                 const last = lines.filter(l => l.trim()).pop();
                 if (last) {
-                  const [id, desc] = last.split('\t');
-                  setIme({ id: id.trim(), desc: (desc ?? '').trim() });
+                  const [id, desc, mode] = last.split('\t');
+                  setIme({
+                    id: id.trim(),
+                    desc: (desc ?? '').trim(),
+                    mode: (mode ?? '').trim(),
+                  });
                 }
               });
             })
@@ -85,6 +89,10 @@
           }
           return IME_LABELS[ime.id] ?? (ime.desc ? ime.desc.slice(0, 2) : '?');
         }
+
+        // 輸入法內部的中英切換（注音/倉頡按 Shift）：native -> 中、alpha -> 英。
+        const MODE_LABELS = { native: '中', alpha: '英' };
+        const MODE_TITLES = { native: '中文模式', alpha: '英文模式' };
 
 
         function getLayoutLabel(layout) {
@@ -244,10 +252,19 @@
               {output.keyboard && (
                 <div
                   className="keyboard"
-                  title={ime?.desc || output.keyboard.layout}
+                  title={
+                    [ime?.desc || output.keyboard.layout, MODE_TITLES[ime?.mode]]
+                      .filter(Boolean)
+                      .join(' · ')
+                  }
                 >
                   <i className="nf nf-md-keyboard"></i>
                   {getImeLabel(ime) ?? getLayoutLabel(output.keyboard.layout)}
+                  {MODE_LABELS[ime?.mode] && (
+                    <span className={`ime-mode ime-mode-${ime.mode}`}>
+                      {MODE_LABELS[ime.mode]}
+                    </span>
+                  )}
                 </div>
               )}
 
