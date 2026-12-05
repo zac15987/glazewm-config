@@ -40,12 +40,53 @@
 
       function App() {
         const [output, setOutput] = useState(providers.outputMap);
+        const [ime, setIme] = useState(null);
+
+        // 啟動 ime-watch.exe，接收「<id> TAB <description>」逐行輸出。
+        useEffect(() => {
+          let proc;
+          let buffer = '';
+          zebar
+            .shellSpawn('C:/Users/Peanut/.glzr/zebar/my-bar/ime-watch.exe')
+            .then(p => {
+              proc = p;
+              p.onStdout(chunk => {
+                buffer += chunk;
+                const lines = buffer.split(/\r?\n/);
+                buffer = lines.pop();
+                const last = lines.filter(l => l.trim()).pop();
+                if (last) {
+                  const [id, desc] = last.split('\t');
+                  setIme({ id: id.trim(), desc: (desc ?? '').trim() });
+                }
+              });
+            })
+            .catch(err => console.error('ime-watch failed', err));
+          return () => proc?.kill();
+        }, []);
 
         useEffect(() => {
           providers.onOutput(() => setOutput(providers.outputMap));
         }, []);
 
-        // 鍵盤配置代碼 -> 顯示文字（例如 en-US -> EN、zh-TW -> 中）。
+        // ime-watch.exe 輸出的輸入法 ID -> 顯示文字。
+        // TSF 輸入法用 profile GUID；一般鍵盤配置用 hkl:XXXXXXXX（取低 4 碼語言代碼）。
+        const IME_LABELS = {
+          'B2F9C502-1742-11D4-9790-0080C882687E': '注',  // Microsoft Bopomofo
+          '4BDF9F03-C7D3-11D4-B2AB-0080C882687E': '倉',  // Microsoft ChangJie
+          '6024B45F-5C54-11D4-B921-0080C882687E': '速',  // Microsoft Quick
+        };
+        const HKL_LABELS = { '0409': 'EN', '0404': '中', '0411': '日' };
+
+        function getImeLabel(ime) {
+          if (!ime) return null;
+          if (ime.id.startsWith('hkl:')) {
+            return HKL_LABELS[ime.id.slice(-4)] ?? ime.id.slice(-4);
+          }
+          return IME_LABELS[ime.id] ?? (ime.desc ? ime.desc.slice(0, 2) : '?');
+        }
+
+
         function getLayoutLabel(layout) {
           if (!layout) return '?';
           if (layout.startsWith('zh')) return '中';
@@ -201,9 +242,12 @@
               )}
 
               {output.keyboard && (
-                <div className="keyboard" title={output.keyboard.layout}>
+                <div
+                  className="keyboard"
+                  title={ime?.desc || output.keyboard.layout}
+                >
                   <i className="nf nf-md-keyboard"></i>
-                  {getLayoutLabel(output.keyboard.layout)}
+                  {getImeLabel(ime) ?? getLayoutLabel(output.keyboard.layout)}
                 </div>
               )}
 

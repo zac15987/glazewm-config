@@ -11,6 +11,7 @@ repo 裡的檔案是**複本**，程式實際讀的是 `%USERPROFILE%\.glzr\`：
 | `glazewm/config.yaml` | `%USERPROFILE%\.glzr\glazewm\config.yaml` |
 | `zebar/my-bar/*` | `%USERPROFILE%\.glzr\zebar\my-bar\*` |
 | `zebar/settings.json` | `%USERPROFILE%\.glzr\zebar\settings.json` |
+| `tools/ime-watch/ime-watch.cs`（編譯後） | `%USERPROFILE%\.glzr\zebar\my-bar\ime-watch.exe` |
 
 流程：改實際檔案 → 套用並驗證 → 複製回 repo → 使用者要求時才 commit / push。
 commit 前用 `diff -q` 確認兩邊一致。
@@ -42,6 +43,9 @@ commit 前用 `diff -q` 確認兩邊一致。
 - 社群規則忽略類別 `#32770`（標準對話框）：主視窗是對話框形式的工控小工具也會被忽略、無法平鋪。
 - 輸入法切換快捷鍵是 `Alt+Shift`，與 GlazeWM 的 `Alt+Shift+X` 綁定共用修飾鍵，留意誤切。
 - `focus_follows_cursor: true` 仍在試用觀察中。
+- Zebar 輸入法指示器（ime-watch）的設計與踩坑全記在 `docs/zebar-ime-indicator.md`，改之前先讀。重點：TSF active profile 是每執行緒各自的；ime-watch 靠監看父程序退出，不能靠 stdout 斷線；main.html 的 JS 語法錯誤會讓整條狀態列空白且沒有錯誤紀錄。
+- 用 bash heredoc + Python 寫入含 `\t`、`\n`、`\v` 等反斜線的內容（JS/C#、Windows 路徑）會被轉成真正的控制字元；這類修改優先用 Edit 工具，改完 grep 確認。
+- 模擬按鍵（SendInput）無法切換輸入法，也可能在前景視窗打出亂碼；輸入法相關行為請使用者手動驗證。
 
 ## 不放進 repo
 

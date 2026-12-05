@@ -20,6 +20,7 @@ Windows 平鋪視窗管理器評估與 GlazeWM 個人設定。
 - `zebar/my-bar/`：自訂 Zebar 狀態列（基於 glzr-io.starter 的 with-glazewm，加上輸入法顯示），對應 `%USERPROFILE%\.glzr\zebar\my-bar\`
 - `zebar/settings.json`：Zebar 啟動設定（使用 my-bar）
 - `tools/komorebi_to_glazewm.py`：把 komorebi 社群規則轉成 GlazeWM window_rules
+- `tools/ime-watch/ime-watch.cs`：讀取目前輸入法（注音／倉頡／EN）給 Zebar 顯示，實作紀錄見 [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md)
 
 ## 相對預設的修改
 
@@ -28,6 +29,8 @@ Windows 平鋪視窗管理器評估與 GlazeWM 個人設定。
 - 強制平鋪：Visual Studio 主視窗（GlazeWM 會把 VS 啟動時的視窗判定為浮動）
 - 忽略：遊戲（Forza Horizon 6、Watch_Dogs）、NVIDIA Overlay
 - 完整清單見 `glazewm/config.yaml` 的 window_rules
+- `cursor_jump.trigger: window_focus`
+- `focus_follows_cursor: true`（試用中）
 - 社群通用規則：由 [komorebi-application-specific-configuration](https://github.com/LGUG2Z/komorebi-application-specific-configuration)（MIT）轉換而來，約 190 條，主要針對各程式的對話框、啟動畫面、浮動工具視窗
 
 ## 更新社群通用規則
@@ -39,8 +42,6 @@ python tools/komorebi_to_glazewm.py applications.json "$USERPROFILE/.glzr/glazew
 
 腳本只會改寫 `# >>> komorebi-community-rules` 到 `# <<<` 之間的區塊，手寫的規則不受影響。
 不適用的規則放在腳本的 `EXCLUDE`（目前排除 Fork：會讓 Fork 主視窗被忽略；PowerToys Command Palette：用快捷鍵開啟後拿不到焦點）。
-- `cursor_jump.trigger: window_focus`
-- `focus_follows_cursor: true`（試用中）
 
 ## 在新機器上套用
 
@@ -49,7 +50,12 @@ winget install --id glzr-io.glazewm -e
 Copy-Item .\glazewm\config.yaml "$env:USERPROFILE\.glzr\glazewm\config.yaml" -Force
 Copy-Item .\zebar\my-bar "$env:USERPROFILE\.glzr\zebar\my-bar" -Recurse -Force
 Copy-Item .\zebar\settings.json "$env:USERPROFILE\.glzr\zebar\settings.json" -Force
+
+# 輸入法指示器（exe 不進 git，需自行編譯）
+C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /optimize /target:winexe /out:"$env:USERPROFILE\.glzr\zebar\my-bar\ime-watch.exe" .\tools\ime-watch\ime-watch.cs
 ```
+
+換帳號時，`zebar/my-bar/zpack.json` 與 `main.html` 裡寫死的 `C:/Users/Peanut/...` 路徑要一起改。
 
 Windows 端另外設定：
 
