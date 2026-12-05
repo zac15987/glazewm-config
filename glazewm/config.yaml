@@ -399,8 +399,6 @@ window_rules:
       - window_process: { regex: '(?i)^PowerToys\.FileLocksmithUI$' }
       # PowerToys
       - window_process: { regex: '(?i)^PowerToys\.QuickAccess$' }
-      # PowerToys
-      - window_process: { regex: '(?i)^Microsoft\.CmdPal\.UI$' }
       # Process Hacker
       - window_process: { regex: '(?i)^ProcessHacker$' }
       # PyCharm

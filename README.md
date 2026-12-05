@@ -38,7 +38,7 @@ python tools/komorebi_to_glazewm.py applications.json "$USERPROFILE/.glzr/glazew
 ```
 
 腳本只會改寫 `# >>> komorebi-community-rules` 到 `# <<<` 之間的區塊，手寫的規則不受影響。
-不適用的規則放在腳本的 `EXCLUDE`（目前排除 Fork，因為它會讓 Fork 主視窗被忽略）。
+不適用的規則放在腳本的 `EXCLUDE`（目前排除 Fork：會讓 Fork 主視窗被忽略；PowerToys Command Palette：用快捷鍵開啟後拿不到焦點）。
 - `cursor_jump.trigger: window_focus`
 - `focus_follows_cursor: true`（試用中）
 

@@ -37,6 +37,7 @@ commit 前用 `diff -q` 確認兩邊一致。
 
 - GlazeWM 會在**視窗標題改變時重新套用規則**。VS 啟動視窗會被 GlazeWM 判定為浮動，靠 `devenv` + 標題 ` - Microsoft Visual Studio$` 的 `set-tiling` 規則在載入方案後改回平鋪。
 - 社群規則中 Fork 的 ignore 已排除：本機 Fork 主視窗標題就是 `Fork`，會被整個忽略。
+- 社群規則中 PowerToys Command Palette（`Microsoft.CmdPal.UI`）的 ignore 已排除：用程序名稱從建立時就忽略，會讓 `Win+Alt+Space` 開啟後拿不到焦點（要先點一下）。保留 GlazeWM 預設的標題比對規則即可。用 `x-cmdpal://` 開啟不會重現，只有快捷鍵會。
 - 社群規則中以英文標題比對的（如 `Calculator`、`Control Panel`）在中文介面不會生效。
 - 社群規則忽略類別 `#32770`（標準對話框）：主視窗是對話框形式的工控小工具也會被忽略、無法平鋪。
 - 輸入法切換快捷鍵是 `Alt+Shift`，與 GlazeWM 的 `Alt+Shift+X` 綁定共用修飾鍵，留意誤切。

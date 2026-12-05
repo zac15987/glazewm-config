@@ -36,7 +36,12 @@ def q(s: str) -> str:
 EXCLUDE = {("Fork", "ignore")}
 
 # Individual rules to skip: (app name, section, substring of a condition id).
-EXCLUDE_RULES = set()
+EXCLUDE_RULES = {
+    # Ignoring CmdPal by process from window creation makes it lose focus when
+    # opened via its Win+Alt+Space hotkey. GlazeWM's default title-based rule
+    # ("Command Palette") still applies and doesn't have this problem.
+    ("PowerToys", "ignore", "Microsoft.CmdPal.UI"),
+}
 
 
 def excluded_rule(name, section, rule):
