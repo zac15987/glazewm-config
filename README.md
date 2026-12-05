@@ -1,6 +1,6 @@
-# tiling-wm-eval
+# glazewm-config
 
-Windows 平鋪視窗管理器（tiling WM）的評估紀錄，以及一套可直接套用的 **GlazeWM + Zebar** 設定。
+一套可直接套用的 **GlazeWM + Zebar** 設定（Windows 平鋪視窗管理器），附 tiling WM 評估紀錄。
 針對繁體中文環境與工控／3D／開發軟體混用的工作情境調整過。
 
 > 需求：Windows 10/11、[GlazeWM](https://github.com/glzr-io/glazewm) 3.10.x（安裝時會一起裝 Zebar）。
@@ -54,8 +54,8 @@ Windows 平鋪視窗管理器（tiling WM）的評估紀錄，以及一套可直
 完整步驟（含驗證清單與移除方式）見 **[docs/setup-new-machine.md](docs/setup-new-machine.md)**。精簡版：
 
 ```powershell
-git clone git@github.com:zac15987/tiling-wm-eval.git
-cd tiling-wm-eval
+git clone git@github.com:zac15987/glazewm-config.git
+cd glazewm-config
 winget install --id glzr-io.glazewm -e
 
 # 設定檔（先放好再啟動 GlazeWM）

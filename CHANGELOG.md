@@ -4,6 +4,9 @@
 
 ## 2026-12-05
 
+### Changed
+- **Repo 改名**：`tiling-wm-eval` → `glazewm-config`（GitHub 會自動轉址，既有 clone 不受影響；可用 `git remote set-url origin git@github.com:zac15987/glazewm-config.git` 更新）。
+
 ### Added
 - **授權**：改以 GPL-3.0 開源，新增 `LICENSE`、`THIRD_PARTY_NOTICES.md`、`CHANGELOG.md`。
 - **文件**：`docs/setup-new-machine.md`，在新電腦上從零部署的完整步驟（含使用者路徑替換、ime-watch 編譯、開機啟動、工作列自動隱藏、驗證清單、移除）。`6c5fdf5`

@@ -25,8 +25,8 @@
 ## 1. 取得設定
 
 ```powershell
-git clone git@github.com:zac15987/tiling-wm-eval.git D:\Documents\MyProjects\tiling-wm-eval
-cd D:\Documents\MyProjects\tiling-wm-eval
+git clone git@github.com:zac15987/glazewm-config.git D:\Documents\MyProjects\glazewm-config
+cd D:\Documents\MyProjects\glazewm-config
 ```
 
 路徑可以自訂，下面的指令都以 repo 根目錄為目前目錄。

@@ -1,6 +1,8 @@
-# tiling-wm-eval
+# glazewm-config
 
 GlazeWM + Zebar 的個人設定與評估紀錄（Windows 11，單一 1920×1080 螢幕）。
+
+GitHub repo 已由 `tiling-wm-eval` 改名為 `glazewm-config`；本機資料夾仍是 `tiling-wm-eval`（Claude Code 專案記憶綁在這個路徑，不要改）。
 
 ## 設定檔同步方向（最重要）
 
