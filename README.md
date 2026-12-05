@@ -12,6 +12,14 @@ Windows 平鋪視窗管理器評估與 GlazeWM 個人設定。
 | 適合 | 主力 | 備案（3D 工作滑鼠重度時） | 需要腳本深度控制時 |
 
 選擇 **GlazeWM**：免費可用於工作、規則系統夠用、社群推薦度高。
+完整比較（含 PowerToys FancyZones、實際踩到的缺點、其他平台）見 [docs/tiling-wm-comparison.md](docs/tiling-wm-comparison.md)。
+
+## 文件
+
+- [docs/setup-new-machine.md](docs/setup-new-machine.md)：在新電腦上從零部署（安裝、設定、路徑修正、編譯 ime-watch、開機啟動、驗證、移除）
+- [docs/tiling-wm-comparison.md](docs/tiling-wm-comparison.md)：GlazeWM / komorebi / FancyWM / FancyZones 比較與選擇理由
+- [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md)：Zebar 輸入法指示器實作紀錄
+- [glazewm-cheatsheet.md](glazewm-cheatsheet.md)：快捷鍵速查
 
 ## 檔案
 
@@ -44,6 +52,8 @@ python tools/komorebi_to_glazewm.py applications.json "$USERPROFILE/.glzr/glazew
 不適用的規則放在腳本的 `EXCLUDE`（目前排除 Fork：會讓 Fork 主視窗被忽略；PowerToys Command Palette：用快捷鍵開啟後拿不到焦點）。
 
 ## 在新機器上套用
+
+完整步驟見 [docs/setup-new-machine.md](docs/setup-new-machine.md)，以下是精簡版：
 
 ```powershell
 winget install --id glzr-io.glazewm -e
