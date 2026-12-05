@@ -37,9 +37,9 @@
 | Alt + Shift + P | 暫停 / 恢復 GlazeWM（快捷鍵衝突時用） |
 | Alt + Shift + R | 重新載入設定檔 |
 | Alt + Shift + W | 重新排版（畫面亂掉時用） |
-| Alt + Shift + E | 結束 GlazeWM |
+| Alt + Shift + E | 結束 GlazeWM（⚠ 其他 workspace 的視窗會停在隱藏狀態，暫停請用 Alt + Shift + P） |
 
 ## 檔案位置
 - 設定檔：`%USERPROFILE%\.glzr\glazewm\config.yaml`
-- 原始預設：`%USERPROFILE%\.glzr\glazewm\config.default.yaml`
+- 原始預設：GlazeWM 第一次啟動時產生；建議套用本 repo 設定前先備份成 `config.default.yaml`
 - 自訂內容：間距 0（上方 40px 留給 Zebar）；不適合平鋪的程式強制浮動、遊戲與 NVIDIA Overlay 忽略（清單見 config.yaml window_rules）；工作列自動隱藏；cursor_jump = window_focus（鍵盤切焦點時游標跟著跳）；focus_follows_cursor = true（試用中）

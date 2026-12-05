@@ -1,73 +1,167 @@
 # tiling-wm-eval
 
-Windows 平鋪視窗管理器評估與 GlazeWM 個人設定。
+Windows 平鋪視窗管理器（tiling WM）的評估紀錄，以及一套可直接套用的 **GlazeWM + Zebar** 設定。
+針對繁體中文環境與工控／3D／開發軟體混用的工作情境調整過。
 
-## 評估結論（2026-12）
+> 需求：Windows 10/11、[GlazeWM](https://github.com/glzr-io/glazewm) 3.10.x（安裝時會一起裝 Zebar）。
+> 請勿安裝在產線機台的工控 PC 上：WM 會攔截視窗事件，可能干擾 HMI 全螢幕或置頂視窗。
 
-| | GlazeWM | FancyWM | komorebi |
-|---|---|---|---|
-| 授權 | GPL-3.0 | PolyForm Perimeter 1.0.1（工作用 OK） | Komorebi License（工作用需付費訂閱） |
-| 操作 | 鍵盤為主（i3 風） | 滑鼠＋鍵盤 | 鍵盤 / CLI |
-| 設定 | YAML | GUI、幾乎免設定 | JSON + CLI |
-| 適合 | 主力 | 備案（3D 工作滑鼠重度時） | 需要腳本深度控制時 |
+---
 
-選擇 **GlazeWM**：免費可用於工作、規則系統夠用、社群推薦度高。
-完整比較（含 PowerToys FancyZones、實際踩到的缺點、其他平台）見 [docs/tiling-wm-comparison.md](docs/tiling-wm-comparison.md)。
+## Features
 
-## 文件
+### GlazeWM 設定（`glazewm/config.yaml`）
 
-- [docs/setup-new-machine.md](docs/setup-new-machine.md)：在新電腦上從零部署（安裝、設定、路徑修正、編譯 ime-watch、開機啟動、驗證、移除）
-- [docs/tiling-wm-comparison.md](docs/tiling-wm-comparison.md)：GlazeWM / komorebi / FancyWM / FancyZones 比較與選擇理由
-- [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md)：Zebar 輸入法指示器實作紀錄
-- [glazewm-cheatsheet.md](glazewm-cheatsheet.md)：快捷鍵速查
+- **無間距平鋪**：視窗之間與螢幕邊緣間距為 0，上方保留 40px 給狀態列。
+- **大量浮動規則**：不適合平鋪的程式自動浮動，避免工具視窗、對話框、固定尺寸視窗被切進格子：
+  - 3D / CAD：Blender、Unreal Editor、FreeCAD、Plasticity、eDrawings、Substance
+  - EDA：LTspice
+  - 工控 / 機器人 / 視覺：FANUC ROBOGUIDE、Delta ASDA Soft、LedCenterM、MVS
+  - Office、Adobe（Photoshop、Illustrator、After Effects、Premiere Pro、Acrobat…）
+  - 遠端桌面 / VM：AnyDesk、DeskIn、UltraVNC、VirtualBox
+  - 其他：LINE、MATLAB、OBS、遊戲平台（Steam、Epic、EA、Ubisoft）、常見小工具
+- **忽略規則**：遊戲（無邊框視窗會被平鋪）、NVIDIA Overlay。
+- **Visual Studio 主視窗強制平鋪**：GlazeWM 會把 VS 啟動時的視窗判定為浮動，載入方案後自動改回平鋪。
+- **社群通用規則（約 190 條）**：從 komorebi 社群維護的程式規則庫轉換而來，處理各程式的對話框、啟動畫面、浮動工具視窗；
+  已排除在本環境會誤判的規則（Fork 主視窗、PowerToys Command Palette 焦點問題）。
+- **`Alt+Enter` 開啟 Windows Terminal**、`cursor_jump: window_focus`（鍵盤切焦點時游標跟著跳）、`focus_follows_cursor`（試用中）。
 
-## 檔案
+### Zebar 狀態列（`zebar/my-bar/`）
 
-- `glazewm/config.yaml`：GlazeWM 設定檔（對應 `%USERPROFILE%\.glzr\glazewm\config.yaml`）
-- `glazewm-cheatsheet.md`：快捷鍵速查
-- `zebar/my-bar/`：自訂 Zebar 狀態列（基於 glzr-io.starter 的 with-glazewm，加上輸入法顯示），對應 `%USERPROFILE%\.glzr\zebar\my-bar\`
-- `zebar/settings.json`：Zebar 啟動設定（使用 my-bar）
-- `tools/komorebi_to_glazewm.py`：把 komorebi 社群規則轉成 GlazeWM window_rules
-- `tools/ime-watch/ime-watch.cs`：讀取目前輸入法（注音／倉頡／EN）與輸入法內的中英模式給 Zebar 顯示，實作紀錄見 [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md)
+- 以 Zebar starter `with-glazewm` 為基礎：workspace、時間、網路、CPU、記憶體、電量、天氣。
+- **輸入法指示器**：顯示目前輸入法與輸入法內的中英模式，約 0.2 秒內更新。
 
-## 相對預設的修改
+  | 顯示 | 意思 |
+  |---|---|
+  | `⌨ 注 中` / `⌨ 注 英` | 注音，中文 / 英文模式（`Shift` 切換） |
+  | `⌨ 倉 中` / `⌨ 倉 英` | 倉頡 |
+  | `⌨ EN` | 英文鍵盤（`Alt+Shift` 或 `Win+Space` 切換語言） |
 
-- 間距全部 0，上方保留 40px 給 Zebar
-- 浮動：3D/CAD（Blender、UE5、FreeCAD…）、EDA（LTspice）、Office、Adobe、工控/視覺、遠端桌面/VM、小工具、MATLAB、OBS、LINE、遊戲平台
-- 強制平鋪：Visual Studio 主視窗（GlazeWM 會把 VS 啟動時的視窗判定為浮動）
-- 忽略：遊戲（Forza Horizon 6、Watch_Dogs）、NVIDIA Overlay
-- 完整清單見 `glazewm/config.yaml` 的 window_rules
-- `cursor_jump.trigger: window_focus`
-- `focus_follows_cursor: true`（試用中）
-- 社群通用規則：由 [komorebi-application-specific-configuration](https://github.com/LGUG2Z/komorebi-application-specific-configuration)（MIT）轉換而來，約 190 條，主要針對各程式的對話框、啟動畫面、浮動工具視窗
+  Zebar 內建的 keyboard provider 只能分辨語言，所以另外寫了 `tools/ime-watch`（C#，約 7KB，無額外 runtime）
+  透過 TSF 與 IMM32 讀取，實作細節見 [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md)。
+- 自訂 widget pack，Zebar 更新不會覆蓋。
 
-## 更新社群通用規則
+### 工具（`tools/`）
 
-```bash
-curl -sL https://raw.githubusercontent.com/LGUG2Z/komorebi-application-specific-configuration/master/applications.json -o applications.json
-python tools/komorebi_to_glazewm.py applications.json "$USERPROFILE/.glzr/glazewm/config.yaml"
-```
+- `komorebi_to_glazewm.py`：把 [komorebi 社群規則](https://github.com/LGUG2Z/komorebi-application-specific-configuration) 轉成 GlazeWM `window_rules`，
+  只改寫設定檔中標記的區塊，手寫規則不受影響；可用 `EXCLUDE` / `EXCLUDE_RULES` 排除不適用的規則。
+- `ime-watch/ime-watch.cs`：輸入法指示器的資料來源。
 
-腳本只會改寫 `# >>> komorebi-community-rules` 到 `# <<<` 之間的區塊，手寫的規則不受影響。
-不適用的規則放在腳本的 `EXCLUDE`（目前排除 Fork：會讓 Fork 主視窗被忽略；PowerToys Command Palette：用快捷鍵開啟後拿不到焦點）。
+---
 
-## 在新機器上套用
+## Quick start
 
-完整步驟見 [docs/setup-new-machine.md](docs/setup-new-machine.md)，以下是精簡版：
+完整步驟（含驗證清單與移除方式）見 **[docs/setup-new-machine.md](docs/setup-new-machine.md)**。精簡版：
 
 ```powershell
+git clone git@github.com:zac15987/tiling-wm-eval.git
+cd tiling-wm-eval
 winget install --id glzr-io.glazewm -e
+
+# 設定檔（先放好再啟動 GlazeWM）
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.glzr\glazewm", "$env:USERPROFILE\.glzr\zebar" | Out-Null
 Copy-Item .\glazewm\config.yaml "$env:USERPROFILE\.glzr\glazewm\config.yaml" -Force
 Copy-Item .\zebar\my-bar "$env:USERPROFILE\.glzr\zebar\my-bar" -Recurse -Force
 Copy-Item .\zebar\settings.json "$env:USERPROFILE\.glzr\zebar\settings.json" -Force
 
-# 輸入法指示器（exe 不進 git，需自行編譯）
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /optimize /target:winexe /out:"$env:USERPROFILE\.glzr\zebar\my-bar\ime-watch.exe" .\tools\ime-watch\ime-watch.cs
+# 輸入法指示器（exe 不在 git 裡，需自行編譯；.NET Framework 內建的 csc 即可）
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize /target:winexe `
+  /out:"$env:USERPROFILE\.glzr\zebar\my-bar\ime-watch.exe" .\tools\ime-watch\ime-watch.cs
+
+Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"
 ```
 
-換帳號時，`zebar/my-bar/zpack.json` 與 `main.html` 裡寫死的 `C:/Users/Peanut/...` 路徑要一起改。
+> ⚠ `zebar/my-bar/zpack.json` 與 `main.html` 裡的 ime-watch 路徑寫死為 `C:/Users/Peanut/...`，
+> 使用者資料夾不同時要替換，指令見 [setup-new-machine.md 第 4-1 步](docs/setup-new-machine.md#4-1-修正寫死的使用者路徑重要)。
 
-Windows 端另外設定：
+另外建議：開機自動啟動 GlazeWM、工作列設為自動隱藏（步驟見 setup 文件第 7、8 步）。
 
-- 開機自動啟動：在 `shell:startup` 建立指向 `C:\Program Files\glzr.io\GlazeWM\glazewm.exe` 的捷徑
-- 工作列：設定 → 個人化 → 工作列 → 工作列行為 → 自動隱藏工作列
+---
+
+## 快捷鍵
+
+完整列表見 [glazewm-cheatsheet.md](glazewm-cheatsheet.md)。最常用的：
+
+| 按鍵 | 動作 |
+|---|---|
+| `Alt + H/J/K/L` | 焦點移到左/下/上/右的視窗 |
+| `Alt + Shift + H/J/K/L` | 把視窗往左/下/上/右搬 |
+| `Alt + 1~9` | 切換 workspace |
+| `Alt + Shift + 1~9` | 把視窗丟到 workspace N |
+| `Alt + Shift + Space` | 浮動 ↔ 平鋪 |
+| `Alt + U/P`、`Alt + I/O` | 調整寬度 / 高度 |
+| `Alt + Shift + P` | 暫停 / 恢復 GlazeWM |
+
+---
+
+## 依自己的環境調整
+
+- **新增浮動規則**：`glazewm/config.yaml` 的「自訂：不適合平鋪的程式」區塊。規則比對的是不含 `.exe` 的程序名稱，
+  先用 `Get-Process | ? MainWindowHandle -ne 0 | Select Name, MainWindowTitle` 查實際名稱。
+- **更新社群規則**：
+
+  ```powershell
+  curl.exe -sL https://raw.githubusercontent.com/LGUG2Z/komorebi-application-specific-configuration/master/applications.json -o applications.json
+  python tools\komorebi_to_glazewm.py applications.json "$env:USERPROFILE\.glzr\glazewm\config.yaml"
+  & "C:\Program Files\glzr.io\GlazeWM\cli\glazewm.exe" command wm-reload-config
+  ```
+
+- **其他輸入法**：`zebar/my-bar/main.html` 的 `IME_LABELS` 只列了注音、倉頡、速成；其他輸入法會顯示描述的前兩個字。
+
+---
+
+## 已知限制
+
+- 沒有工作階段 / 排版還原，重開機後視窗不會回到原本的 workspace 與位置。
+- **不要用 `Alt+Shift+E` 來暫停**：其他 workspace 上的視窗會停在隱藏狀態、重啟後也不受管理，只能關掉重開。暫停請用 `Alt+Shift+P`。
+- 社群規則中以英文標題比對的規則，在中文介面不會生效。
+- 社群規則忽略標準對話框類別 `#32770`：主視窗是對話框形式的小工具也會被忽略、無法平鋪。
+- 輸入法用 `Alt+Shift` 切換時，與 GlazeWM 的 `Alt+Shift+X` 共用修飾鍵，留意誤切。
+
+---
+
+## 文件
+
+| 文件 | 內容 |
+|---|---|
+| [docs/setup-new-machine.md](docs/setup-new-machine.md) | 新電腦部署步驟、驗證清單、移除 |
+| [docs/tiling-wm-comparison.md](docs/tiling-wm-comparison.md) | GlazeWM / komorebi / FancyWM / FancyZones 比較與選擇理由 |
+| [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md) | 輸入法指示器的設計、API、踩過的坑 |
+| [glazewm-cheatsheet.md](glazewm-cheatsheet.md) | 快捷鍵速查 |
+| [CHANGELOG.md](CHANGELOG.md) | 變更紀錄 |
+| [CLAUDE.md](CLAUDE.md) | 維護流程與已知行為（給 Claude Code，也適合人看） |
+
+### 評估結論摘要
+
+| | GlazeWM | komorebi | FancyWM |
+|---|---|---|---|
+| 授權 | GPL-3.0 | 工作用需付費 | PolyForm Perimeter（工作用 OK） |
+| 操作 | 鍵盤為主（i3 風） | 鍵盤 / CLI | 滑鼠＋鍵盤 |
+| 設定 | YAML | JSON + CLI | GUI |
+| 結論 | **採用** | 需要深度腳本控制時 | 備案 |
+
+---
+
+## Repo 結構
+
+```
+glazewm/config.yaml          GlazeWM 設定 → %USERPROFILE%\.glzr\glazewm\config.yaml
+zebar/settings.json          Zebar 啟動設定 → %USERPROFILE%\.glzr\zebar\settings.json
+zebar/my-bar/                自訂狀態列 → %USERPROFILE%\.glzr\zebar\my-bar\
+tools/komorebi_to_glazewm.py 社群規則轉換
+tools/ime-watch/             輸入法指示器資料來源（C#）
+docs/                        文件
+```
+
+repo 裡的設定是**複本**，GlazeWM / Zebar 實際讀的是 `%USERPROFILE%\.glzr\` 底下的檔案。
+
+---
+
+## License
+
+Copyright (C) 2026 zac15987
+
+本專案以 [GNU General Public License v3.0](LICENSE) 授權。
+
+`glazewm/config.yaml` 與 `zebar/my-bar/` 分別以 GlazeWM、Zebar（皆為 GPL-3.0）的範本為基礎修改；
+社群規則來自 komorebi-application-specific-configuration（MIT）。詳見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

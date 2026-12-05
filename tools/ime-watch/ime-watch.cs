@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Copyright (C) 2026 zac15987
+//
 // ime-watch: prints the active input method whenever it changes, for Zebar.
 //
 // Output: one ASCII line per change (and a heartbeat every 5 s):

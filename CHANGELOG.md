@@ -1,0 +1,31 @@
+# Changelog
+
+本專案的重要變更。日期為 commit 日期，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。
+
+## 2026-12-05
+
+### Added
+- **授權**：改以 GPL-3.0 開源，新增 `LICENSE`、`THIRD_PARTY_NOTICES.md`、`CHANGELOG.md`。
+- **文件**：`docs/setup-new-machine.md`，在新電腦上從零部署的完整步驟（含使用者路徑替換、ime-watch 編譯、開機啟動、工作列自動隱藏、驗證清單、移除）。`6c5fdf5`
+- **文件**：`docs/tiling-wm-comparison.md`，GlazeWM / komorebi / FancyWM / FancyZones 比較與選擇理由。`6c5fdf5`
+- **Zebar**：輸入法內部的中英模式顯示（注音／倉頡按 `Shift` 切換），例如 `注 中`、`注 英`。`69aea01`
+- **Zebar**：顯示目前輸入法（`注`、`倉`、`EN`），由新的 `tools/ime-watch`（C#）提供資料。`74966f0`
+
+### Fixed
+- **GlazeWM**：用 `Win+Alt+Space` 開啟 PowerToys Command Palette 後拿不到焦點、要先點一下。
+  原因是社群規則以程序名稱忽略 `Microsoft.CmdPal.UI`，已排除該規則。`5f8c808`
+- **ime-watch**：Zebar 結束後 ime-watch 會殘留成孤兒程序；改為監看父程序，Zebar 結束 2 秒內一起退出。`74966f0`
+
+## 2026-12-04
+
+### Added
+- **CLAUDE.md**：設定檔同步流程、驗證指令、已知行為與坑。`f154d94`
+- **Zebar**：自訂狀態列 `my-bar`（以 starter `with-glazewm` 為基礎），加上鍵盤配置（語言）顯示。`79f540f`
+- **GlazeWM**：浮動規則，涵蓋 LINE、Office、Adobe、3D/CAD、工控／機器人／視覺、遠端桌面／VM、小工具、MATLAB、OBS、遊戲平台。`339836f`
+- **GlazeWM**：忽略規則，涵蓋遊戲（Forza Horizon 6、Watch_Dogs）與 NVIDIA Overlay。`339836f`
+- **GlazeWM**：Visual Studio 主視窗強制平鋪（VS 啟動時會被判定為浮動）。`339836f`
+- **GlazeWM**：轉換並套用 komorebi 社群規則（約 190 條），新增轉換腳本 `tools/komorebi_to_glazewm.py`。`339836f`
+- **GlazeWM**：`Alt+Enter` 改為開啟 Windows Terminal。`c12e275`
+- **初版**：平鋪 WM 評估結論、GlazeWM 設定、快捷鍵速查表。`c6f2f76`
+  - 間距歸 0（上方保留 40px 給 Zebar）
+  - `cursor_jump` 改為 `window_focus`、`focus_follows_cursor` 開啟（試用中）

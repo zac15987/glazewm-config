@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 zac15987
 """Convert komorebi community application rules into GlazeWM window_rules.
 
 Source: https://github.com/LGUG2Z/komorebi-application-specific-configuration (MIT)
