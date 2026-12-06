@@ -23,7 +23,7 @@
         useEffect,
       } from 'https://esm.sh/react@18?dev';
       import { createRoot } from 'https://esm.sh/react-dom@18/client?dev';
-      import * as zebar from 'https://esm.sh/zebar@3.0';
+      import * as zebar from 'https://esm.sh/zebar@3.3';
 
       const providers = zebar.createProviderGroup({
         network: { type: 'network' },
@@ -34,13 +34,32 @@
         memory: { type: 'memory' },
         weather: { type: 'weather' },
         keyboard: { type: 'keyboard', refreshInterval: 500 },
+        systray: { type: 'systray' },
       });
+
+      // 不想顯示在狀態列的系統匣圖示：比對滑鼠提示文字（tooltip），不分大小寫。
+      // 例如 /^Realtek/i。滑鼠移到圖示上看到的文字就是 tooltip。
+      const HIDDEN_TRAY = [];
+      // 永遠顯示（不收進 ^ 按鈕）的系統匣圖示，同樣比對 tooltip。例如 /^TwinCAT/i。
+      const PINNED_TRAY = [];
+      // 展開後滑鼠離開圖示區多久自動收起（毫秒）。
+      const TRAY_COLLAPSE_MS = 3000;
 
       createRoot(document.getElementById('root')).render(<App />);
 
       function App() {
         const [output, setOutput] = useState(providers.outputMap);
         const [ime, setIme] = useState(null);
+        const [trayOpen, setTrayOpen] = useState(false);
+        const trayTimer = React.useRef(null);
+
+        function trayLeave() {
+          clearTimeout(trayTimer.current);
+          trayTimer.current = setTimeout(() => setTrayOpen(false), TRAY_COLLAPSE_MS);
+        }
+        function trayEnter() {
+          clearTimeout(trayTimer.current);
+        }
 
         // 啟動 ime-watch.exe，接收「<id> TAB <description>」逐行輸出。
         useEffect(() => {
@@ -305,6 +324,61 @@
                   {Math.round(output.weather.celsiusTemp)}°C
                 </div>
               )}
+
+              {output.systray && (() => {
+                const tray = output.systray;
+                const matches = (list, icon) => list.some(re => re.test(icon.tooltip));
+                const icons = tray.icons
+                  .filter(icon => !matches(HIDDEN_TRAY, icon))
+                  // provider 給的順序每次啟動都不同；依 tooltip 排序讓位置固定
+                  .sort((a, b) => a.tooltip.localeCompare(b.tooltip));
+                const pinned = icons.filter(icon => matches(PINNED_TRAY, icon));
+                const rest = icons.filter(icon => !matches(PINNED_TRAY, icon));
+
+                const renderIcon = icon => (
+                  <img
+                    className="systray-icon"
+                    key={icon.id}
+                    src={icon.iconUrl}
+                    title={icon.tooltip}
+                    onClick={() => tray.onLeftClick(icon.id)}
+                    onDoubleClick={() => tray.onLeftDoubleClick(icon.id)}
+                    onContextMenu={e => {
+                      e.preventDefault();
+                      tray.onRightClick(icon.id);
+                    }}
+                    onAuxClick={e => {
+                      if (e.button === 1) tray.onMiddleClick(icon.id);
+                    }}
+                    onMouseEnter={() => tray.onHoverEnter(icon.id)}
+                    onMouseLeave={() => tray.onHoverLeave(icon.id)}
+                    onMouseMove={() => tray.onHoverMove(icon.id)}
+                  />
+                );
+
+                return (
+                  <div
+                    className="systray"
+                    onMouseEnter={trayEnter}
+                    onMouseLeave={() => trayOpen && trayLeave()}
+                  >
+                    {trayOpen && rest.map(renderIcon)}
+                    {rest.length > 0 && (
+                      <button
+                        className={`systray-toggle nf ${
+                          trayOpen ? 'nf-md-chevron_right' : 'nf-md-chevron_left'
+                        }`}
+                        title={trayOpen ? '收起' : `顯示 ${rest.length} 個系統匣圖示`}
+                        onClick={() => {
+                          clearTimeout(trayTimer.current);
+                          setTrayOpen(!trayOpen);
+                        }}
+                      ></button>
+                    )}
+                    {pinned.map(renderIcon)}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         );

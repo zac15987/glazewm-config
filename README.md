@@ -39,6 +39,9 @@
 
   Zebar 內建的 keyboard provider 只能分辨語言，所以另外寫了 `tools/ime-watch`（C#，約 7KB，無額外 runtime）
   透過 TSF 與 IMM32 讀取，實作細節見 [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md)。
+- **系統匣**：狀態列最右邊的 `<` 按鈕，點一下往左展開所有系統匣圖示，滑鼠離開 3 秒後自動收起；
+  工作列自動隱藏時不用再按 `Win` 叫出工作列。圖示的左鍵、右鍵、雙擊與工作列上相同，依滑鼠提示文字排序。
+  `main.html` 開頭可設定（以 tooltip 比對的正規表示式）：`PINNED_TRAY` 永遠顯示、`HIDDEN_TRAY` 不顯示。
 - 自訂 widget pack，Zebar 更新不會覆蓋。
 
 ### 工具（`tools/`）

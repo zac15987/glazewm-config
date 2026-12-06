@@ -4,7 +4,13 @@
 
 ## 2026-12-06
 
+### Added
+- **Zebar**：系統匣按鈕 `<`（`systray` provider），點擊後在狀態列往左展開圖示、滑鼠離開 3 秒自動收起；
+  圖示支援左鍵／右鍵／雙擊／中鍵。可用 `PINNED_TRAY` 讓特定圖示常駐、`HIDDEN_TRAY` 隱藏特定圖示。
+  Zebar client 從 `zebar@3.0` 升到 `zebar@3.3`（`systray` provider 需要）。
+
 ### Changed
+- **Zebar**：時間改為絕對置中、右側不換行，避免系統匣圖示加入後把 Wi-Fi 名稱與輸入法標籤擠到換行。
 - **開機自動啟動**：GlazeWM 改用登入時觸發的排程工作啟動，取代「啟動」資料夾捷徑。
   啟動資料夾要等 Run 機碼的常駐程式（如 TwinCAT `TcSysUI`）都跑完才輪到，實測登入後約 56 秒才啟動；
   排程工作可在登入後數秒內啟動。步驟見 `docs/setup-new-machine.md` 第 7 步。
