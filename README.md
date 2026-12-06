@@ -85,7 +85,7 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"
 
 ## 快捷鍵
 
-完整列表見 [glazewm-cheatsheet.md](glazewm-cheatsheet.md)。最常用的：
+完整列表（含 Zebar 狀態列操作與 Windows 11 生產力快捷鍵）見 **[Cheat Sheet PDF](docs/cheatsheet.pdf)**，A4 橫向兩頁，可直接列印。最常用的：
 
 | 按鍵 | 動作 |
 |---|---|
@@ -132,7 +132,7 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"
 | [docs/setup-new-machine.md](docs/setup-new-machine.md) | 新電腦部署步驟、驗證清單、移除 |
 | [docs/tiling-wm-comparison.md](docs/tiling-wm-comparison.md) | GlazeWM / komorebi / FancyWM / FancyZones 比較與選擇理由 |
 | [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md) | 輸入法指示器的設計、API、踩過的坑 |
-| [glazewm-cheatsheet.md](glazewm-cheatsheet.md) | 快捷鍵速查 |
+| [docs/cheatsheet.pdf](docs/cheatsheet.pdf) | 快捷鍵速查（A4 橫向兩頁：GlazeWM + Zebar、Windows 11）；原始檔 `docs/cheatsheet.html` |
 | [CHANGELOG.md](CHANGELOG.md) | 變更紀錄 |
 | [CLAUDE.md](CLAUDE.md) | 維護流程與已知行為（給 Claude Code，也適合人看） |
 

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>GlazeWM + Windows 11 Cheat Sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Source of docs/cheatsheet.pdf (A4 landscape, 2 pages). Regenerate after editing (PowerShell, from repo root):
+  & "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer `
+    --user-data-dir="$env:TEMP\cs-edge" --print-to-pdf="$PWD\docs\cheatsheet.pdf" `
+    "file:///$($PWD -replace '\\','/')/docs/cheatsheet.html"
+  A separate --user-data-dir keeps headless Edge from attaching to an already running Edge.
+-->
+<style>
+  @page { size: A4 landscape; margin: 0; }
+
+  :root {
+    --ink: #14161f;
+    --muted: #5b6075;
+    --line: #e3e5ee;
+    --paper: #ffffff;
+    --accent: #4b73ff;
+    --accent-2: #8a5cff;
+    --warn: #e5484d;
+    --cap-bg: #f4f5f9;
+    --cap-border: #c9ccd8;
+    --font: "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: #2a2d3a; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    margin: 12mm auto;
+    background: var(--paper);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 40%);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  @media print {
+    html { background: none; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+  }
+
+  /* ---------- header ---------- */
+  header {
+    flex-shrink: 0;
+    position: relative;
+    background: radial-gradient(120% 220% at 0% 0%, #26315f 0%, #11131c 55%, #0b0c12 100%);
+    color: #fff;
+    padding: 6mm 10mm 5mm;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8mm;
+    overflow: hidden;
+  }
+  header::after {
+    /* tiling motif */
+    content: "";
+    position: absolute;
+    right: -6mm; top: -8mm;
+    width: 70mm; height: 40mm;
+    background:
+      linear-gradient(var(--accent), var(--accent)) 0 0 / 34mm 40mm no-repeat,
+      linear-gradient(var(--accent-2), var(--accent-2)) 36mm 0 / 34mm 19mm no-repeat,
+      linear-gradient(#2fd3a6, #2fd3a6) 36mm 21mm / 34mm 19mm no-repeat;
+    opacity: .18;
+    transform: skewX(-12deg);
+  }
+  .brand { position: relative; z-index: 1; }
+  .eyebrow {
+    font-size: 7.5pt;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: #9fb1ff;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 24pt;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.1;
+    margin-top: 1mm;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #7f9bff, #c09bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { font-size: 8.5pt; color: #c2c7da; margin-top: 1.5mm; }
+
+  .legend {
+    position: relative; z-index: 1;
+    display: flex; gap: 5mm; align-items: center;
+    font-size: 7.5pt; color: #c2c7da;
+  }
+  .legend .hjkl { display: grid; grid-template-columns: repeat(4, auto); gap: 1mm; align-items: center; }
+  .legend .hjkl span { font-size: 6.5pt; text-align: center; color: #9fb1ff; }
+  header kbd { background: #20263d; border-color: #3b4466; color: #fff; box-shadow: 0 1.5px 0 #3b4466; }
+
+  /* ---------- body grid ---------- */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5mm 6mm;
+    padding: 6mm 10mm 3mm;
+    align-content: start;
+  }
+  .col { display: flex; flex-direction: column; gap: 5.5mm; }
+
+  section h2 {
+    font-size: 11pt;
+    font-weight: 800;
+    letter-spacing: .04em;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    padding-bottom: 1.2mm;
+    margin-bottom: 1mm;
+    border-bottom: 2px solid var(--ink);
+  }
+  section h2 .dot {
+    width: 3mm; height: 3mm; border-radius: .6mm;
+    background: var(--c, var(--accent));
+  }
+  section h2 small {
+    margin-left: auto;
+    font-weight: 500;
+    font-size: 7.5pt;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 40mm 1fr;
+    column-gap: 3mm;
+    align-items: center;
+    gap: 2mm;
+    padding: 1.3mm 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+  .row:last-child { border-bottom: 0; }
+  .row .k { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2mm .8mm; }
+  .row .d { line-height: 1.45; }
+  /* 說明文字與提示框裡夾的按鍵：縮小並加大行高，多行時才不會上下疊在一起 */
+  .row .d kbd, .row .d .ui, .callout kbd { font-size: 7.2pt; padding: .5mm 1.1mm; box-shadow: 0 1px 0 var(--cap-border); }
+  .row .d:has(kbd) { line-height: 1.95; }
+  .row .d small { color: var(--muted); font-size: 7.6pt; }
+  .row.wide { grid-template-columns: 1fr; }
+
+  kbd {
+    font-family: var(--mono);
+    font-size: 8pt;
+    font-weight: 600;
+    line-height: 1;
+    padding: 1mm 1.5mm;
+    min-width: 4.6mm;
+    text-align: center;
+    background: var(--cap-bg);
+    border: 1px solid var(--cap-border);
+    border-radius: 1mm;
+    box-shadow: 0 1.5px 0 var(--cap-border);
+    white-space: nowrap;
+  }
+  kbd.mod { background: #e9edff; border-color: #b7c4ff; box-shadow: 0 1.5px 0 #b7c4ff; color: #2b3fa8; }
+  .plus, .then { font-size: 7.5pt; color: var(--muted); }
+  .then { font-weight: 700; color: var(--accent); }
+  .ui {
+    font-family: var(--mono);
+    font-size: 8pt;
+    font-weight: 700;
+    padding: .9mm 1.5mm;
+    border-radius: 1mm;
+    /* 狀態列上可點的元素：深色，模仿實際的 Zebar 狀態列 */
+    background: #11131c;
+    color: #fff;
+    line-height: 1;
+  }
+  .mouse {
+    font-size: 6.8pt;
+    font-weight: 600;
+    padding: .7mm 1.4mm;
+    border-radius: 1mm;
+    border: 1px dashed var(--cap-border);
+    color: var(--muted);
+  }
+
+  .note {
+    font-size: 7.8pt;
+    line-height: 1.4;
+    color: var(--muted);
+    margin-top: 1mm;
+  }
+  .callout {
+    border-left: 3px solid var(--warn);
+    background: #fff4f4;
+    padding: 2.2mm 3mm;
+    font-size: 8.2pt;
+    line-height: 1.95;
+    border-radius: 0 1mm 1mm 0;
+  }
+  .callout b { color: var(--warn); }
+  .callout.tip { border-color: #2fb989; background: #effbf6; }
+  .callout.tip b { color: #1f8a64; }
+
+  /* bar mock */
+  .bar {
+    display: flex; align-items: center; gap: 1.2mm;
+    background: #0d0f17;
+    color: #fff;
+    border-radius: 1.2mm;
+    padding: 1.5mm 2mm;
+    font-family: var(--mono);
+    font-size: 8pt;
+    margin: 1mm 0 1.5mm;
+  }
+  .bar .ws { padding: .6mm 1.6mm; border-radius: .6mm; background: rgb(255 255 255 / 10%); }
+  .bar .ws.on { background: var(--accent); color: #fff; }
+  .bar .sp { flex: 1; }
+  .bar .dim { color: #8d93ab; }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 2mm 10mm 4mm;
+    font-size: 6.5pt;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    margin: 0 10mm;
+    padding-left: 0; padding-right: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1: GlazeWM ======================= -->
+<div class="page">
+  <header>
+    <div class="brand">
+      <div class="eyebrow">Tiling Window Manager · Cheat Sheet</div>
+      <h1><em>GlazeWM</em> + Zebar</h1>
+      <div class="sub">依 glazewm-config 設定 · 所有 GlazeWM 快捷鍵都以 <b>Alt</b> 開頭，加 <b>Shift</b> = 搬移 / 系統操作</div>
+    </div>
+    <div class="legend">
+      <div>方向鍵</div>
+      <div class="hjkl">
+        <kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd>
+        <span>←</span><span>↓</span><span>↑</span><span>→</span>
+      </div>
+      <div>或直接用<br>方向鍵 ← ↓ ↑ →</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section style="--c: var(--accent)">
+        <h2><span class="dot"></span>焦點與搬移</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>H J K L</kbd></div><div class="d">焦點移到左 / 下 / 上 / 右的視窗</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>H J K L</kbd></div><div class="d">把視窗往該方向搬<br><small>可插到其他視窗的上下方</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>Space</kbd></div><div class="d">在平鋪 ↔ 浮動視窗間切換焦點</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>V</kbd></div><div class="d">切換<b>下一個</b>視窗的分割方向<br><small>左右 ↔ 上下</small></div></div>
+      </section>
+
+      <section style="--c: #2fd3a6">
+        <h2><span class="dot"></span>視窗狀態</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>Space</kbd></div><div class="d">浮動 ↔ 平鋪（浮動時置中）</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>T</kbd></div><div class="d">切回平鋪</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>F</kbd></div><div class="d">全螢幕</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>M</kbd></div><div class="d">最小化</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>Q</kbd></div><div class="d">關閉視窗</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>Enter</kbd></div><div class="d">開 Windows Terminal</div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section style="--c: var(--accent-2)">
+        <h2><span class="dot"></span>Workspace<small>1 ~ 9</small></h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>1</kbd><span class="plus">~</span><kbd>9</kbd></div><div class="d">切到 workspace N<br><small>沒在用的編號 = 新的空 workspace</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>1</kbd><span class="plus">~</span><kbd>9</kbd></div><div class="d">把視窗丟到 workspace N 並跟過去</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>D</kbd></div><div class="d">回到上一個 workspace</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>A</kbd><span class="plus">/</span><kbd>S</kbd></div><div class="d">上一個 / 下一個有視窗的 workspace</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>A F D S</kbd></div><div class="d">整個 workspace 搬到左 / 右 / 上 / 下的螢幕<br><small>多螢幕才有作用</small></div></div>
+        <p class="note">空的 workspace 離開後自動消失，只有放了視窗的會留在狀態列。</p>
+      </section>
+
+      <section style="--c: #ffb224">
+        <h2><span class="dot"></span>調整大小</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>U</kbd><span class="plus">/</span><kbd>P</kbd></div><div class="d">寬度 −2% / +2%</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>I</kbd><span class="plus">/</span><kbd>O</kbd></div><div class="d">高度 −2% / +2%</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>R</kbd></div><div class="d"><b>調整模式</b>：<kbd>H</kbd><kbd>L</kbd> 寬 −/+、<kbd>J</kbd><kbd>K</kbd> 高 −/+<br><small>連續按，<kbd>Esc</kbd> / <kbd>Enter</kbd> 離開</small></div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section style="--c: var(--warn)">
+        <h2><span class="dot"></span>WM 控制</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>P</kbd></div><div class="d"><b>暫停 / 恢復</b> GlazeWM<br><small>快捷鍵衝突、玩遊戲時用</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>R</kbd></div><div class="d">重新載入設定檔</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>W</kbd></div><div class="d">重新排版（畫面亂掉時）</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>E</kbd></div><div class="d">結束 GlazeWM</div></div>
+        <div class="callout" style="margin-top:1.5mm"><b>⚠ 別用 Alt+Shift+E 暫停</b>：其他 workspace 的視窗會卡在隱藏狀態，只能關掉重開。暫停請用 <kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><kbd>P</kbd>。</div>
+      </section>
+
+      <section style="--c: #11131c">
+        <h2><span class="dot"></span>Zebar 狀態列<small>滑鼠操作</small></h2>
+        <div class="bar">
+          <span class="ws on">1</span><span class="ws">2</span><span class="dim">+</span>
+          <span class="sp"></span>
+          <span>⇄</span><span class="dim">⌨</span><span>注 英</span><span class="dim">‹</span>
+        </div>
+        <div class="row"><div class="k"><span class="ui">1</span><span class="ui">2</span></div><div class="d">點擊切換 workspace</div></div>
+        <div class="row"><div class="k"><span class="ui">+</span></div><div class="d">開一個空的 workspace</div></div>
+        <div class="row"><div class="k"><span class="ui">⇄</span></div><div class="d">同 <kbd class="mod">Alt</kbd><kbd>V</kbd>，切換分割方向</div></div>
+        <div class="row"><div class="k"><span class="ui">⌨ 注 中</span></div><div class="d">輸入法（注 / 倉 / EN）＋ 中英模式</div></div>
+        <div class="row"><div class="k"><span class="ui">‹</span></div><div class="d">展開系統匣，左鍵 / 右鍵同工作列<br><small>滑鼠離開 3 秒自動收起</small></div></div>
+        <div class="row"><div class="k"><span class="ui">PAUSED</span></div><div class="d">暫停中，點擊恢復</div></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>設定檔：%USERPROFILE%\.glzr\glazewm\config.yaml · 改完按 Alt+Shift+R</span>
+    <span>github.com/zac15987/glazewm-config · 1 / 2</span>
+  </footer>
+</div>
+
+<!-- ======================= PAGE 2: Windows ======================= -->
+<div class="page">
+  <header>
+    <div class="brand">
+      <div class="eyebrow">Productivity · Cheat Sheet</div>
+      <h1><em>Windows 11</em> 快捷鍵</h1>
+      <div class="sub">內建快捷鍵精選 · <span class="then" style="color:#9fb1ff">→</span> 表示依序按（放開再按下一個）</div>
+    </div>
+    <div class="legend">
+      <div><kbd>Win</kbd> = Windows 鍵</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section style="--c: var(--warn)">
+        <h2><span class="dot"></span>電源與帳號</h2>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd>X</kbd><span class="then">→</span><kbd>U</kbd><span class="then">→</span><kbd>U</kbd></div><div class="d"><b>關機</b></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd>X</kbd><span class="then">→</span><kbd>U</kbd><span class="then">→</span><kbd>R</kbd></div><div class="d">重新啟動</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd>X</kbd><span class="then">→</span><kbd>U</kbd><span class="then">→</span><kbd>S</kbd></div><div class="d">睡眠</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd>X</kbd><span class="then">→</span><kbd>U</kbd><span class="then">→</span><kbd>I</kbd></div><div class="d">登出</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>L</kbd></div><div class="d"><b>鎖定</b>（離開座位必按）</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>X</kbd></div><div class="d">進階選單：裝置管理員、磁碟管理、終端機（系統管理員）…</div></div>
+      </section>
+
+      <section style="--c: var(--accent)">
+        <h2><span class="dot"></span>開啟工具</h2>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>E</kbd></div><div class="d">檔案總管</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>R</kbd></div><div class="d">執行<small>（cmd、services.msc、devmgmt.msc…）</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>I</kbd></div><div class="d">設定</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>Esc</kbd></div><div class="d"><b>工作管理員</b></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>Space</kbd></div><div class="d">PowerToys Command Palette</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">→</span><span class="d" style="font-size:6.8pt">直接打字</span></div><div class="d">搜尋並開啟程式 / 設定</div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section style="--c: #2fd3a6">
+        <h2><span class="dot"></span>截圖與剪貼簿</h2>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>S</kbd></div><div class="d"><b>剪取工具</b>：框選截圖</div></div>
+        <div class="row"><div class="k"><kbd>PrtSc</kbd></div><div class="d">開啟剪取工具<small>（Win 11 預設）</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>PrtSc</kbd></div><div class="d"><b>截取目前視窗</b> → 剪貼簿</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>V</kbd></div><div class="d"><b>剪貼簿歷程</b>，可釘選常用文字</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>.</kbd></div><div class="d">表情符號與符號（°、±、Ω）</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>V</kbd></div><div class="d">貼上純文字<small>（多數瀏覽器 / Office）</small></div></div>
+      </section>
+
+      <section style="--c: var(--accent-2)">
+        <h2><span class="dot"></span>系統面板</h2>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>A</kbd></div><div class="d">快速設定：Wi-Fi、藍牙、音量</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>N</kbd></div><div class="d">通知中心與行事曆</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>B</kbd></div><div class="d">焦點到系統匣<br><small><kbd>Enter</kbd> 展開、方向鍵選、<kbd>Shift</kbd><kbd>F10</kbd> 右鍵選單</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>P</kbd></div><div class="d">投影 / 延伸螢幕</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>B</kbd></div><div class="d">重設顯示驅動（畫面黑掉、凍結時）</div></div>
+      </section>
+
+      <section>
+        <div class="callout"><b>與 GlazeWM 衝突</b>：<kbd class="mod">Alt</kbd><kbd>Enter</kbd>（內容）、<kbd class="mod">Alt</kbd><kbd>Space</kbd>（視窗選單）、<kbd class="mod">Alt</kbd><kbd>F</kbd> 被接管，要用原功能先 <kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><kbd>P</kbd> 暫停。</div>
+      </section>
+
+    </div>
+
+    <div class="col">
+      <section style="--c: #ff6fae">
+        <h2><span class="dot"></span>檔案總管</h2>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><span class="plus">+</span><kbd>L</kbd></div><div class="d">網址列：直接打路徑，或打 <code>cmd</code> 在此開終端機</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>↑</kbd></div><div class="d">上一層資料夾</div></div>
+        <div class="row"><div class="k"><kbd>F2</kbd></div><div class="d">重新命名</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>N</kbd></div><div class="d">新增資料夾</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>C</kbd></div><div class="d">複製完整路徑</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>Del</kbd></div><div class="d">永久刪除（不進資源回收筒）</div></div>
+      </section>
+
+      <section style="--c: var(--accent)">
+        <h2><span class="dot"></span>文字編輯 · 通用</h2>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><span class="plus">+</span><kbd>←</kbd><kbd>→</kbd></div><div class="d">以單字為單位移動游標</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><span class="plus">+</span><kbd>Backspace</kbd></div><div class="d">刪除前一個單字</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>T</kbd></div><div class="d">瀏覽器：重開剛關閉的分頁</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><span class="plus">+</span><kbd>W</kbd></div><div class="d">關閉分頁</div></div>
+      </section>
+
+      <section style="--c: #ffb224">
+        <h2><span class="dot"></span>輸入法</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">/</span><kbd class="mod">Win</kbd><kbd>Space</kbd></div><div class="d">切換輸入語言（中 ↔ EN）</div></div>
+        <div class="row"><div class="k"><kbd>Shift</kbd></div><div class="d">注音 / 倉頡內的中英切換</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>H</kbd></div><div class="d">語音輸入</div></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>Windows 11 內建快捷鍵 · 部分功能依版本與應用程式而異</span>
+    <span>github.com/zac15987/glazewm-config · 2 / 2</span>
+  </footer>
+</div>
+
+</body>
+</html>

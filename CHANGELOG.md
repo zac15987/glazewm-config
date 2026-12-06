@@ -11,6 +11,9 @@
   Zebar client 從 `zebar@3.0` 升到 `zebar@3.3`（`systray` provider 需要）。
 
 ### Changed
+- **Cheat sheet**：改為可列印的 `docs/cheatsheet.pdf`（原始檔 `docs/cheatsheet.html`），A4 橫向兩頁：
+  GlazeWM + Zebar 狀態列操作、Windows 11 生產力快捷鍵（電源、截圖、剪貼簿、檔案總管、輸入法、與 GlazeWM 的衝突）。
+  移除 `glazewm-cheatsheet.md`。
 - **Zebar**：時間改為絕對置中、右側不換行，避免系統匣圖示加入後把 Wi-Fi 名稱與輸入法標籤擠到換行。
 - **開機自動啟動**：GlazeWM 改用登入時觸發的排程工作啟動，取代「啟動」資料夾捷徑。
   啟動資料夾要等 Run 機碼的常駐程式（如 TwinCAT `TcSysUI`）都跑完才輪到，實測登入後約 56 秒才啟動；
