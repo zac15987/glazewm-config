@@ -45,6 +45,9 @@
       // 展開後滑鼠離開圖示區多久自動收起（毫秒）。
       const TRAY_COLLAPSE_MS = 3000;
 
+      // 與 glazewm config.yaml 的 workspaces 名稱一致；「+」按鈕會切到第一個沒在用的。
+      const WORKSPACE_NAMES = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
       createRoot(document.getElementById('root')).render(<App />);
 
       function App() {
@@ -215,6 +218,26 @@
                       {workspace.displayName ?? workspace.name}
                     </button>
                   ))}
+                  {(() => {
+                    // GlazeWM 只保留有視窗或正在顯示的 workspace，沒出現在 allWorkspaces 的就是空的
+                    const used = new Set(
+                      output.glazewm.allWorkspaces.map(w => w.name),
+                    );
+                    const free = WORKSPACE_NAMES.find(n => !used.has(n));
+                    return (
+                      free && (
+                        <button
+                          className="workspace workspace-add"
+                          title={`新增空的 workspace（${free}）`}
+                          onClick={() =>
+                            output.glazewm.runCommand(`focus --workspace ${free}`)
+                          }
+                        >
+                          +
+                        </button>
+                      )
+                    );
+                  })()}
                 </div>
               )}
             </div>

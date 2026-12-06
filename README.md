@@ -29,6 +29,8 @@
 ### Zebar 狀態列（`zebar/my-bar/`）
 
 - 以 Zebar starter `with-glazewm` 為基礎：workspace、時間、網路、CPU、記憶體、電量、天氣。
+- **新增 workspace 按鈕**：workspace 列尾的 `+`，切到 1～9 中第一個沒在用的空 workspace（離開時若沒有視窗會自動消失）。
+  workspace 名稱若有改，要同步修改 `main.html` 的 `WORKSPACE_NAMES`。
 - **輸入法指示器**：顯示目前輸入法與輸入法內的中英模式，約 0.2 秒內更新。
 
   | 顯示 | 意思 |
