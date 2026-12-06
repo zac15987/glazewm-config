@@ -122,17 +122,31 @@ Get-CimInstance Win32_Process -Filter "Name='glazewm.exe' or Name='zebar.exe' or
 
 ## 7. 開機自動啟動
 
-在「啟動」資料夾建立捷徑（只需要 GlazeWM，Zebar 和 ime-watch 會被它帶起來）：
+用「登入時觸發的排程工作」啟動（只需要 GlazeWM，Zebar 和 ime-watch 會被它帶起來）：
 
 ```powershell
-$lnk = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\GlazeWM.lnk"
-$s = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk)
-$s.TargetPath = "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"
-$s.WorkingDirectory = "C:\Program Files\glzr.io\GlazeWM"
-$s.Save()
+$user = "$env:USERDOMAIN\$env:USERNAME"
+$action = New-ScheduledTaskAction -Execute "C:\Program Files\glzr.io\GlazeWM\glazewm.exe" -WorkingDirectory "C:\Program Files\glzr.io\GlazeWM"
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
+$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
+$settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -Priority 4
+Register-ScheduledTask -TaskName "GlazeWM" -Action $action -Trigger $trigger -Principal $principal -Settings $settings
 ```
 
-取消：刪掉這個 `.lnk`，或在工作管理員 → 啟動應用程式停用。
+為什麼不用「啟動」資料夾捷徑：Windows 會先跑完 Run 機碼（TwinCAT `TcSysUI`、各家驅動常駐程式）才處理啟動資料夾，
+實測登入後約 1 分鐘 GlazeWM 才啟動，期間開的視窗都不會被平鋪；排程工作在登入後幾秒內就會啟動。
+
+設定值說明（排程工作的預設值不適合常駐程式）：
+
+| 參數 | 原因 |
+|---|---|
+| `-ExecutionTimeLimit 0` | 預設 72 小時後強制結束 |
+| `-AllowStartIfOnBatteries` / `-DontStopIfGoingOnBatteries` | 預設筆電用電池時不啟動、拔掉電源就停止 |
+| `-Priority 4` | 預設 7 會讓程序以「低於一般」優先權執行 |
+| `-RunLevel Limited` | 不用系統管理員權限；以系統管理員執行的視窗 GlazeWM 本來就管不到 |
+
+取消：`Unregister-ScheduledTask GlazeWM -Confirm:$false`，或在工作排程器停用。
+從舊版（啟動資料夾捷徑）改過來的話，記得刪掉 `"$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\GlazeWM.lnk"`，避免重複啟動。
 
 ---
 
@@ -215,7 +229,8 @@ $p.Start() | Out-Null; Start-Sleep 1; $p.Kill(); $p.StandardOutput.ReadToEnd()
 ## 12. 移除 / 還原
 
 ```powershell
-Remove-Item "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\GlazeWM.lnk" -ErrorAction SilentlyContinue
+Unregister-ScheduledTask GlazeWM -Confirm:$false -ErrorAction SilentlyContinue
+Remove-Item "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\GlazeWM.lnk" -ErrorAction SilentlyContinue  # 舊版
 & "C:\Program Files\glzr.io\GlazeWM\cli\glazewm.exe" command wm-exit
 winget uninstall --id glzr-io.glazewm -e
 # 設定資料夾（要保留就不要刪）

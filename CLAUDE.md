@@ -51,6 +51,7 @@ commit 前用 `diff -q` 確認兩邊一致。
 - 社群規則忽略類別 `#32770`（標準對話框）：主視窗是對話框形式的工控小工具也會被忽略、無法平鋪。
 - 輸入法切換快捷鍵是 `Alt+Shift`，與 GlazeWM 的 `Alt+Shift+X` 綁定共用修飾鍵，留意誤切。
 - `focus_follows_cursor: true` 仍在試用觀察中。
+- 開機自動啟動用排程工作 `GlazeWM`（登入觸發），不用啟動資料夾：啟動資料夾排在 Run 機碼之後，會比 TwinCAT 等常駐程式晚約 1 分鐘。排程工作要關掉預設的 72 小時執行上限、電池限制，優先權設 4。
 - Zebar 輸入法指示器（ime-watch）的設計與踩坑全記在 `docs/zebar-ime-indicator.md`，改之前先讀。重點：TSF active profile 是每執行緒各自的；ime-watch 靠監看父程序退出，不能靠 stdout 斷線；main.html 的 JS 語法錯誤會讓整條狀態列空白且沒有錯誤紀錄。
 - 用 bash heredoc + Python 寫入含 `\t`、`\n`、`\v` 等反斜線的內容（JS/C#、Windows 路徑）會被轉成真正的控制字元；這類修改優先用 Edit 工具，改完 grep 確認。
 - `wm-exit`（`Alt+Shift+E`）不會還原其他 workspace 上被 cloak 的視窗：它們會停在不可見（DWM cloaked=2）且重啟 GlazeWM 後也不受管理，只能關掉重開。需要重啟 GlazeWM 做測試時，先確認其他 workspace 沒有視窗；暫時停用改用 `Alt+Shift+P`。真正重開機不受影響。
