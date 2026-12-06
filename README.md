@@ -1,7 +1,9 @@
 # glazewm-config
 
 一套可直接套用的 **GlazeWM + Zebar** 設定（Windows 平鋪視窗管理器），附 tiling WM 評估紀錄。
-針對繁體中文環境與工控／3D／開發軟體混用的工作情境調整過。
+針對繁體中文輸入法與多視窗並用的日常工作調整過。
+
+🌐 **網站：https://zac15987.github.io/glazewm-config/**（功能介紹、平鋪示範動畫、互動快捷鍵鍵盤、安裝步驟）
 
 > 需求：Windows 10/11、[GlazeWM](https://github.com/glzr-io/glazewm) 3.10.x（安裝時會一起裝 Zebar）。
 > 請勿安裝在產線機台的工控 PC 上：WM 會攔截視窗事件，可能干擾 HMI 全螢幕或置頂視窗。

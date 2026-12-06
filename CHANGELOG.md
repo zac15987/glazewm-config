@@ -5,6 +5,7 @@
 ## 2026-12-06
 
 ### Added
+- **網站**：GitHub Pages 首頁 `docs/index.html`（平鋪示範動畫、狀態列導覽、互動快捷鍵鍵盤、快速開始、比較表、文件連結）。
 - **Zebar**：workspace 列尾的 `+` 按鈕，切到第一個沒在用的空 workspace。
 - **Zebar**：系統匣按鈕 `<`（`systray` provider），點擊後在狀態列往左展開圖示、滑鼠離開 3 秒自動收起；
   圖示支援左鍵／右鍵／雙擊／中鍵。可用 `PINNED_TRAY` 讓特定圖示常駐、`HIDDEN_TRAY` 隱藏特定圖示。

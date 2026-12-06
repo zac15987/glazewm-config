@@ -22,7 +22,7 @@ commit 前用 `diff -q` 確認兩邊一致。
 
 - 授權 GPL-3.0（`LICENSE`），版權人 `zac15987`。上游來源與 MIT 聲明在 `THIRD_PARTY_NOTICES.md`，新增第三方內容時要一起更新。
 - 有使用者可感知的變動時，同步更新 `CHANGELOG.md`（依日期，附 commit hash）與 README 的 Features。
-- 快捷鍵或 Zebar 操作有變動時，更新 `docs/cheatsheet.html` 並重新產生 `docs/cheatsheet.pdf`（指令在 html 開頭註解；用 Edge headless，產生後確認仍是 2 頁、沒有內容被切掉）。
+- 快捷鍵或 Zebar 操作有變動時，同步更新 `docs/index.html`（GitHub Pages 首頁，快捷鍵在 script 的 `MAP`）、`docs/cheatsheet.html` 並重新產生 `docs/cheatsheet.pdf`（指令在 html 開頭註解；用 Edge headless，產生後確認仍是 2 頁、沒有內容被切掉）。
 - 這個 repo 會給同事使用：README / docs 不要寫個人機器專屬資訊（Wi-Fi 名稱、帳號等）；寫死的 `C:/Users/Peanut` 路徑只能出現在 zebar 設定與說明替換步驟的地方。
 
 ## 套用與驗證
