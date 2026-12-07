@@ -122,11 +122,21 @@ Get-CimInstance Win32_Process -Filter "Name='glazewm.exe' or Name='zebar.exe' or
 
 ## 7. 開機自動啟動
 
-用「登入時觸發的排程工作」啟動（只需要 GlazeWM，Zebar 和 ime-watch 會被它帶起來）：
+用「登入時觸發的排程工作」執行本 repo 的小工具 `glazewm-launcher`，由它等桌面就緒後再開 GlazeWM
+（只需要 GlazeWM，Zebar 和 ime-watch 會被它帶起來）。
+
+先編譯啟動器（約 7KB，與 ime-watch 一樣用內建的 csc）：
+
+```powershell
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize /target:winexe `
+  /out:"$env:USERPROFILE\.glzr\glazewm\glazewm-launcher.exe" .\tools\glazewm-launcher\glazewm-launcher.cs
+```
+
+再建立排程工作：
 
 ```powershell
 $user = "$env:USERDOMAIN\$env:USERNAME"
-$action = New-ScheduledTaskAction -Execute "C:\Program Files\glzr.io\GlazeWM\glazewm.exe" -WorkingDirectory "C:\Program Files\glzr.io\GlazeWM"
+$action = New-ScheduledTaskAction -Execute "$env:USERPROFILE\.glzr\glazewm\glazewm-launcher.exe"
 $trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
 $settings = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -Priority 4
@@ -136,6 +146,21 @@ Register-ScheduledTask -TaskName "GlazeWM" -Action $action -Trigger $trigger -Pr
 為什麼不用「啟動」資料夾捷徑：Windows 會先跑完 Run 機碼（TwinCAT `TcSysUI`、各家驅動常駐程式）才處理啟動資料夾，
 實測登入後約 1 分鐘 GlazeWM 才啟動，期間開的視窗都不會被平鋪；排程工作在登入後幾秒內就會啟動。
 
+**為什麼不能讓排程工作直接開 `glazewm.exe`**（兩個都是實際踩到的）：
+
+1. **`uiAccess`**：`glazewm.exe` 的 manifest 宣告了 `uiAccess="true"`（才能操作其他程式的視窗），
+   只能經由 ShellExecute 啟動（檔案總管、捷徑、`Start-Process`）。排程工作直接執行用的是 CreateProcess，
+   會失敗並回傳 `0x800702E4`（`ERROR_ELEVATION_REQUIRED`）。
+2. **啟動太早會崩潰**：登入當下工作列還沒建立，GlazeWM 一啟動就中止（事件檢視器 → Windows 記錄 → 應用程式，
+   `glazewm.exe`、`ucrtbase.dll`、例外碼 `0xc0000409`）。用 `explorer.exe` 或 `rundll32 … ShellExec_RunDLL` 代開都一樣會崩潰；
+   固定延遲幾秒則是用猜的，慢的電腦仍可能失敗。
+
+`glazewm-launcher` 的做法：等工作列視窗（`Shell_TrayWnd`）出現 → 再等 2 秒 → 用 ShellExecute 開 GlazeWM →
+觀察 15 秒，若 GlazeWM 中途結束就重試（最多 5 次）。每一步都寫在 `%USERPROFILE%\.glzr\glazewm\launcher.log`，
+開機後沒啟動時先看這個檔案。參數可調：`glazewm-launcher.exe [等待秒數] [glazewm.exe 路徑]`。
+
+> `Start-ScheduledTask` 手動觸發時桌面早已就緒，**測不出啟動太早的問題**；改了開機啟動方式一定要實際重開機驗證。
+
 設定值說明（排程工作的預設值不適合常駐程式）：
 
 | 參數 | 原因 |
@@ -143,7 +168,10 @@ Register-ScheduledTask -TaskName "GlazeWM" -Action $action -Trigger $trigger -Pr
 | `-ExecutionTimeLimit 0` | 預設 72 小時後強制結束 |
 | `-AllowStartIfOnBatteries` / `-DontStopIfGoingOnBatteries` | 預設筆電用電池時不啟動、拔掉電源就停止 |
 | `-Priority 4` | 預設 7 會讓程序以「低於一般」優先權執行 |
-| `-RunLevel Limited` | 不用系統管理員權限；以系統管理員執行的視窗 GlazeWM 本來就管不到 |
+| `-RunLevel Limited` | 不需要系統管理員權限 |
+
+設定完先用 `Start-ScheduledTask GlazeWM` 做初步檢查（約 3 秒後 GlazeWM 啟動，`launcher.log` 最後一行是 `glazewm is running, done`），
+再重開機確認一次。
 
 取消：`Unregister-ScheduledTask GlazeWM -Confirm:$false`，或在工作排程器停用。
 從舊版（啟動資料夾捷徑）改過來的話，記得刪掉 `"$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\GlazeWM.lnk"`，避免重複啟動。

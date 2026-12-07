@@ -53,6 +53,7 @@
 - `komorebi_to_glazewm.py`：把 [komorebi 社群規則](https://github.com/LGUG2Z/komorebi-application-specific-configuration) 轉成 GlazeWM `window_rules`，
   只改寫設定檔中標記的區塊，手寫規則不受影響；可用 `EXCLUDE` / `EXCLUDE_RULES` 排除不適用的規則。
 - `ime-watch/ime-watch.cs`：輸入法指示器的資料來源。
+- `glazewm-launcher/glazewm-launcher.cs`：開機自動啟動用。等工作列就緒再啟動 GlazeWM（太早啟動會崩潰），失敗自動重試。
 
 ---
 
@@ -157,6 +158,7 @@ zebar/settings.json          Zebar 啟動設定 → %USERPROFILE%\.glzr\zebar\se
 zebar/my-bar/                自訂狀態列 → %USERPROFILE%\.glzr\zebar\my-bar\
 tools/komorebi_to_glazewm.py 社群規則轉換
 tools/ime-watch/             輸入法指示器資料來源（C#）
+tools/glazewm-launcher/      開機自動啟動 launcher（C#）
 docs/                        文件
 ```
 

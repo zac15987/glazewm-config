@@ -2,6 +2,16 @@
 
 本專案的重要變更。日期為 commit 日期，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)。
 
+## 2026-12-07
+
+### Fixed
+- **開機自動啟動**：排程工作登入時啟動 GlazeWM 失敗，原因有兩個：
+  1. `glazewm.exe` 宣告了 `uiAccess="true"`，排程工作直接執行會失敗 `0x800702E4`（ERROR_ELEVATION_REQUIRED），必須 ShellExecute。
+  2. 登入當下工作列還沒建立時啟動，GlazeWM 會立刻崩潰（`ucrtbase.dll`、`0xc0000409`）；explorer 代開、rundll32 都一樣。
+  新增 `tools/glazewm-launcher`（C#，無額外 runtime）：等工作列出現後再以 ShellExecute 啟動，並觀察 15 秒、失敗自動重試，
+  系統較慢的電腦也不用猜延遲秒數；過程記錄在 `%USERPROFILE%\.glzr\glazewm\launcher.log`。
+  已依舊步驟設定的電腦，重新執行 `docs/setup-new-machine.md` 第 7 步即可（`Register-ScheduledTask` 前先 `Unregister-ScheduledTask GlazeWM -Confirm:$false`）。
+
 ## 2026-12-06
 
 ### Added

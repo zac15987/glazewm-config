@@ -14,6 +14,7 @@ repo 裡的檔案是**複本**，程式實際讀的是 `%USERPROFILE%\.glzr\`：
 | `zebar/my-bar/*` | `%USERPROFILE%\.glzr\zebar\my-bar\*` |
 | `zebar/settings.json` | `%USERPROFILE%\.glzr\zebar\settings.json` |
 | `tools/ime-watch/ime-watch.cs`（編譯後） | `%USERPROFILE%\.glzr\zebar\my-bar\ime-watch.exe` |
+| `tools/glazewm-launcher/glazewm-launcher.cs`（編譯後） | `%USERPROFILE%\.glzr\glazewm\glazewm-launcher.exe`（排程工作 `GlazeWM` 執行它） |
 
 流程：改實際檔案 → 套用並驗證 → 複製回 repo → 使用者要求時才 commit / push。
 commit 前用 `diff -q` 確認兩邊一致。
@@ -53,6 +54,11 @@ commit 前用 `diff -q` 確認兩邊一致。
 - 輸入法切換快捷鍵是 `Alt+Shift`，與 GlazeWM 的 `Alt+Shift+X` 綁定共用修飾鍵，留意誤切。
 - `focus_follows_cursor: true` 仍在試用觀察中。
 - 開機自動啟動用排程工作 `GlazeWM`（登入觸發），不用啟動資料夾：啟動資料夾排在 Run 機碼之後，會比 TwinCAT 等常駐程式晚約 1 分鐘。排程工作要關掉預設的 72 小時執行上限、電池限制，優先權設 4。
+  排程工作的動作是 `glazewm-launcher.exe`，不能直接開 glazewm.exe，原因有兩個：
+  1. glazewm.exe 有 `uiAccess="true"`，CreateProcess 會失敗 `0x800702E4`（ERROR_ELEVATION_REQUIRED, 740），必須 ShellExecute。
+  2. 登入當下工作列還沒建立時啟動，GlazeWM 會立刻崩潰（應用程式事件記錄：`ucrtbase.dll`、`0xc0000409`）。explorer 代開、rundll32 ShellExec_RunDLL 都試過，一樣崩潰。
+  launcher 等 `Shell_TrayWnd` 出現 + 2 秒後 ShellExecute，再觀察 15 秒、失敗重試最多 5 次；紀錄在 `%USERPROFILE%\.glzr\glazewm\launcher.log`。
+  `Start-ScheduledTask` 手動測試時桌面早已就緒，測不出問題；改開機啟動方式**一定要實際重開機驗證**，並看應用程式事件記錄有沒有 glazewm 崩潰。
 - Zebar 輸入法指示器（ime-watch）的設計與踩坑全記在 `docs/zebar-ime-indicator.md`，改之前先讀。重點：TSF active profile 是每執行緒各自的；ime-watch 靠監看父程序退出，不能靠 stdout 斷線；main.html 的 JS 語法錯誤會讓整條狀態列空白且沒有錯誤紀錄。
 - 用 bash heredoc + Python 寫入含 `\t`、`\n`、`\v` 等反斜線的內容（JS/C#、Windows 路徑）會被轉成真正的控制字元；這類修改優先用 Edit 工具，改完 grep 確認。
 - `wm-exit`（`Alt+Shift+E`）不會還原其他 workspace 上被 cloak 的視窗：它們會停在不可見（DWM cloaked=2）且重啟 GlazeWM 後也不受管理，只能關掉重開。需要重啟 GlazeWM 做測試時，先確認其他 workspace 沒有視窗；暫時停用改用 `Alt+Shift+P`。真正重開機不受影響。
