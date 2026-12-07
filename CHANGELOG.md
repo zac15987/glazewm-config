@@ -10,7 +10,7 @@
   2. 登入當下工作列還沒建立時啟動，GlazeWM 會立刻崩潰（`ucrtbase.dll`、`0xc0000409`）；explorer 代開、rundll32 都一樣。
   新增 `tools/glazewm-launcher`（C#，無額外 runtime）：等工作列出現後再以 ShellExecute 啟動，並觀察 15 秒、失敗自動重試，
   系統較慢的電腦也不用猜延遲秒數；過程記錄在 `%USERPROFILE%\.glzr\glazewm\launcher.log`。
-  已依舊步驟設定的電腦，重新執行 `docs/setup-new-machine.md` 第 7 步即可（`Register-ScheduledTask` 前先 `Unregister-ScheduledTask GlazeWM -Confirm:$false`）。
+  已依舊步驟設定的電腦，重新執行 `docs/setup-new-machine.md` 第 7 步即可（`Register-ScheduledTask` 前先 `Unregister-ScheduledTask GlazeWM -Confirm:$false`）。`8ab41d9`
 
 ## 2026-12-06
 
