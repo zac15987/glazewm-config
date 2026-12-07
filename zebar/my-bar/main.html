@@ -55,6 +55,54 @@
         const [ime, setIme] = useState(null);
         const [trayOpen, setTrayOpen] = useState(false);
         const trayTimer = React.useRef(null);
+        // 程式結束時沒有移除圖示（沒送 NIM_DELETE）的話，Zebar 會一直留著它，
+        // 直到 Zebar 重啟。對這種圖示送動作時 Zebar 會回「Unable to send event to icon.」
+        // （視窗已不存在），所以失敗過的圖示就先藏起來。
+        // 但同一個錯誤也會出現在「本來就無法操作」的圖示上（Windows 自己的音量、
+        // Windows 安全性等，Zebar 拿不到它們的視窗），這些不能藏。所以只有
+        // 「曾經成功送過動作、後來失敗」的圖示才算失效。
+        // 「Icon not found.」不算：單色圖示每次更新 id 都會變（zebar#328），用舊 id 就會得到它。
+        // id -> tooltip（顯示在 < 按鈕的提示文字裡）
+        const [deadTray, setDeadTray] = useState(() => new Map());
+        const workedTray = React.useRef(new Set());
+        const DEAD_ICON_ERROR = /Unable to send event to icon/;
+
+        // 對圖示送動作；成功就記下來（並取消失效標記：同一個 GUID 的程式重新啟動後，
+        // Zebar 會沿用舊的 id）；曾經成功、這次失敗 = 程式已結束。
+        function trayAction(fn, icon) {
+          const id = icon.id;
+          return Promise.resolve()
+            .then(() => fn(id))
+            .then(() => {
+              workedTray.current.add(id);
+              setDeadTray(s => {
+                if (!s.has(id)) return s;
+                const n = new Map(s); n.delete(id); return n;
+              });
+            })
+            .catch(err => {
+              if (!DEAD_ICON_ERROR.test(String(err)) || !workedTray.current.has(id)) return;
+              setDeadTray(s => (s.has(id) ? s : new Map(s).set(id, icon.tooltip)));
+            });
+        }
+
+        // 啟動後先檢查一次，記下哪些圖示可以操作，之後程式結束才認得出來。
+        const trayProbed = React.useRef(false);
+        useEffect(() => {
+          if (trayProbed.current || !output.systray) return;
+          trayProbed.current = true;
+          setTimeout(probeTray, 5000);
+        }, [output.systray]);
+
+        // 展開系統匣時檢查每個圖示（只送 WM_MOUSEMOVE，等同滑鼠經過），
+        // 讓已結束程式的圖示在看到之前就消失。
+        const latestOutput = React.useRef(output);
+        latestOutput.current = output;
+        function probeTray() {
+          const tray = latestOutput.current.systray;
+          if (!tray) return;
+          tray.icons.forEach(icon => trayAction(tray.onHoverMove, icon));
+        }
 
         function trayLeave() {
           clearTimeout(trayTimer.current);
@@ -352,6 +400,7 @@
                 const tray = output.systray;
                 const matches = (list, icon) => list.some(re => re.test(icon.tooltip));
                 const icons = tray.icons
+                  .filter(icon => !deadTray.has(icon.id))
                   .filter(icon => !matches(HIDDEN_TRAY, icon))
                   // provider 給的順序每次啟動都不同；依 tooltip 排序讓位置固定
                   .sort((a, b) => a.tooltip.localeCompare(b.tooltip));
@@ -364,18 +413,18 @@
                     key={icon.id}
                     src={icon.iconUrl}
                     title={icon.tooltip}
-                    onClick={() => tray.onLeftClick(icon.id)}
-                    onDoubleClick={() => tray.onLeftDoubleClick(icon.id)}
+                    onClick={() => trayAction(tray.onLeftClick, icon)}
+                    onDoubleClick={() => trayAction(tray.onLeftDoubleClick, icon)}
                     onContextMenu={e => {
                       e.preventDefault();
-                      tray.onRightClick(icon.id);
+                      trayAction(tray.onRightClick, icon);
                     }}
                     onAuxClick={e => {
-                      if (e.button === 1) tray.onMiddleClick(icon.id);
+                      if (e.button === 1) trayAction(tray.onMiddleClick, icon);
                     }}
-                    onMouseEnter={() => tray.onHoverEnter(icon.id)}
-                    onMouseLeave={() => tray.onHoverLeave(icon.id)}
-                    onMouseMove={() => tray.onHoverMove(icon.id)}
+                    onMouseEnter={() => trayAction(tray.onHoverEnter, icon)}
+                    onMouseLeave={() => trayAction(tray.onHoverLeave, icon)}
+                    onMouseMove={() => trayAction(tray.onHoverMove, icon)}
                   />
                 );
 
@@ -391,9 +440,16 @@
                         className={`systray-toggle nf ${
                           trayOpen ? 'nf-md-chevron_right' : 'nf-md-chevron_left'
                         }`}
-                        title={trayOpen ? '收起' : `顯示 ${rest.length} 個系統匣圖示`}
+                        title={
+                          (trayOpen ? '收起' : `顯示 ${rest.length} 個系統匣圖示`) +
+                          (deadTray.size
+                            ? `\n已隱藏 ${deadTray.size} 個程式已結束的圖示：` +
+                              [...deadTray.values()].map(t => t || '（無名稱）').join('、')
+                            : '')
+                        }
                         onClick={() => {
                           clearTimeout(trayTimer.current);
+                          if (!trayOpen) probeTray();
                           setTrayOpen(!trayOpen);
                         }}
                       ></button>

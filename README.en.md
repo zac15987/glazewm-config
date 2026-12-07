@@ -50,6 +50,8 @@ Tuned for daily work with many windows and Traditional Chinese input methods.
 - **System tray**: the `<` button at the far right of the bar expands all tray icons to the left and collapses 3 s after the mouse leaves,
   so with the taskbar on auto-hide you don't need `Win` to reach the tray. Left click, right click and double click work as on the taskbar; icons are sorted by tooltip.
   At the top of `main.html` (regexes matched against the tooltip): `PINNED_TRAY` is always shown, `HIDDEN_TRAY` is never shown.
+  If an app exits without removing its icon (e.g. it was killed), Zebar keeps showing it; the bar detects such dead icons when the tray opens or on hover and hides them; the `<` tooltip lists what was hidden.
+  Zebar 3.3 misses some apps' icons (e.g. NVIDIA); that's a Zebar limitation ([zebar#287](https://github.com/glzr-io/zebar/issues/287)). Use `Win+B` to reach the Windows tray for those.
 - A custom widget pack, so Zebar updates won't overwrite it.
 
 ### Tools (`tools/`)
