@@ -5,7 +5,7 @@
 ## 2026-12-07
 
 ### Added
-- **排版技巧**：Cheat Sheet（中英）與首頁加入「三欄改成左一、右上下」的操作（焦點中間 `Alt+V`，再焦點右邊 `Alt+Shift+H`）。
+- **排版技巧**：Cheat Sheet（中英）與首頁加入「三欄改成左一、右上下」的操作（焦點中間 `Alt+V`，再焦點右邊 `Alt+Shift+H`）。`7bda7c6`
 - **英文版**：首頁右上角可切換中文 / English（記住選擇，也可用 `?lang=en` 直接開英文版）；新增 `README.en.md` 與英文版 Cheat Sheet（`docs/cheatsheet.en.html` / `.pdf`），英文模式的首頁會連到英文版。`8a68bc3`
 
 ### Changed
