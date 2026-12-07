@@ -4,6 +4,12 @@
 
 ## 2026-12-07
 
+### Added
+- **英文版**：首頁右上角可切換中文 / English（記住選擇，也可用 `?lang=en` 直接開英文版）；新增 `README.en.md` 與英文版 Cheat Sheet（`docs/cheatsheet.en.html` / `.pdf`），英文模式的首頁會連到英文版。
+
+### Changed
+- 首頁「快速開始」的指令改用變數縮短，步驟 3、4 改為整列寬，桌面寬度下不再出現捲軸。`e1d0a0d`
+
 ### Fixed
 - **開機自動啟動**：排程工作登入時啟動 GlazeWM 失敗，原因有兩個：
   1. `glazewm.exe` 宣告了 `uiAccess="true"`，排程工作直接執行會失敗 `0x800702E4`（ERROR_ELEVATION_REQUIRED），必須 ShellExecute。

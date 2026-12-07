@@ -37,6 +37,8 @@
   nav a.link { text-decoration: none; } nav a.link:hover { color: var(--ink); }
   .gh { display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--line-2); padding: 7px 14px; border-radius: 8px; color: var(--ink); text-decoration: none; }
   .gh:hover { border-color: var(--muted); }
+  .langbtn { font: 600 13px var(--mono); color: var(--muted); background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+  .langbtn:hover { color: var(--ink); border-color: var(--muted); }
   .gh svg { width: 16px; height: 16px; fill: currentColor; }
 
   /* ---------- hero ---------- */
@@ -45,6 +47,8 @@
   .pill { display: inline-flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 12px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 12px; }
   .pill b { width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
   .hero h1 { position: relative; font-size: clamp(42px, 6.4vw, 88px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; margin-top: 22px; }
+  html[lang=en] .hero h1 { letter-spacing: -.025em; font-weight: 700; }
+  html[lang=en] h2 { letter-spacing: -.015em; }
   .grad { background: linear-gradient(90deg, var(--a), var(--b) 55%, var(--c)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p.lead { position: relative; color: var(--muted); font-size: 19px; max-width: 40em; line-height: 1.75; margin-top: 22px; }
   .cta { position: relative; display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
@@ -211,10 +215,11 @@
 <nav id="nav">
   <div class="wrap">
     <a class="logo" href="#top"><i><b></b><b></b><b></b></i>glazewm-config</a>
-    <a class="link" href="#features">功能</a>
-    <a class="link" href="#keys">快捷鍵</a>
-    <a class="link" href="#start">安裝</a>
-    <a class="link" href="#docs">文件</a>
+    <a class="link" href="#features" data-en="Features">功能</a>
+    <a class="link" href="#keys" data-en="Keys">快捷鍵</a>
+    <a class="link" href="#start" data-en="Install">安裝</a>
+    <a class="link" href="#docs" data-en="Docs">文件</a>
+    <button class="langbtn" id="langbtn" title="切換語言 / Switch language">EN</button>
     <a class="gh" href="https://github.com/zac15987/glazewm-config"><svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
   </div>
 </nav>
@@ -223,11 +228,11 @@
 <header class="hero" id="top">
   <div class="wrap">
     <span class="pill"><b></b>GlazeWM 3.10 · Zebar 3.3 · Windows 10 / 11</span>
-    <h1>視窗自己排好，<br><span class="grad">雙手留在鍵盤上。</span></h1>
-    <p class="lead">一套開箱即用的 <b>GlazeWM + Zebar</b> 設定。開新視窗自動切成格子、該浮動的自己浮動、狀態列直接顯示繁體中文輸入法狀態——不用再拖拉視窗、找工作列、猜自己正在打中文還是英文。</p>
+    <h1 data-en="Windows that arrange themselves.<br><span class='grad'>Hands stay on the keyboard.</span>">視窗自己排好，<br><span class="grad">雙手留在鍵盤上。</span></h1>
+    <p class="lead" data-en="A ready-to-use <b>GlazeWM + Zebar</b> setup for Windows. New windows tile automatically, tool windows and dialogs float on their own, and the status bar shows your Chinese input method state at a glance &mdash; no more dragging windows around or hunting for the taskbar.">一套開箱即用的 <b>GlazeWM + Zebar</b> 設定。開新視窗自動切成格子、該浮動的自己浮動、狀態列直接顯示繁體中文輸入法狀態——不用再拖拉視窗、找工作列、猜自己正在打中文還是英文。</p>
     <div class="cta">
-      <a class="btn primary" href="#start">快速開始 →</a>
-      <a class="btn" href="cheatsheet.pdf">下載 Cheat Sheet（PDF）</a>
+      <a class="btn primary" href="#start" data-en="Quick start →">快速開始 →</a>
+      <a class="btn" href="cheatsheet.pdf" data-href-en="cheatsheet.en.pdf" data-en="Cheat sheet (PDF)">下載 Cheat Sheet（PDF）</a>
     </div>
 
     <div class="desk" aria-label="平鋪視窗示範動畫">
@@ -252,15 +257,15 @@
 <section id="features">
   <div class="wrap">
     <div class="eyebrow rv">Features</div>
-    <h2 class="rv">不是預設值，是每天用出來的設定。</h2>
-    <p class="sub rv">GlazeWM 本身只是引擎。這份設定補上日常使用會卡到的地方：哪些程式不該平鋪、輸入法看不到、系統匣被工作列藏起來、開機要等很久才開始平鋪。</p>
+    <h2 class="rv" data-en="Not the defaults. A setup shaped by daily use.">不是預設值，是每天用出來的設定。</h2>
+    <p class="sub rv" data-en="GlazeWM is the engine. This config fills in what gets in the way every day: apps that shouldn't tile, an input method you can't see, a system tray hidden behind the taskbar, and tiling that starts long after you log in.">GlazeWM 本身只是引擎。這份設定補上日常使用會卡到的地方：哪些程式不該平鋪、輸入法看不到、系統匣被工作列藏起來、開機要等很久才開始平鋪。</p>
     <div class="grid rv">
-      <div class="cell"><div class="icon"><div class="mini-tiles"><b></b><b></b><b></b></div></div><h3>無間距平鋪</h3><p>視窗之間、螢幕邊緣都不留縫，每一個像素都拿來顯示內容；上方 40px 留給狀態列。</p></div>
-      <div class="cell"><div class="icon"><div class="float-ico"><b></b><b></b></div></div><h3>該浮動的自動浮動</h3><p>約 190 條社群維護的規則，加上 Office、Adobe、Blender、LINE、遠端桌面、遊戲平台等常用軟體清單：對話框和小工具不會被硬塞進格子。</p></div>
-      <div class="cell"><div class="icon"><span class="chip"><i>⌨</i>注 <em>中</em></span></div><h3>繁中輸入法指示器</h3><p>狀態列顯示目前是注音、倉頡還是英文，以及輸入法裡按 <kbd>Shift</kbd> 切換的中英模式，0.2 秒內更新。</p></div>
-      <div class="cell"><div class="icon"><div class="tray-ico"><b></b><b></b><b></b><b>‹</b></div></div><h3>系統匣收在一個按鈕</h3><p>工作列設成自動隱藏後，系統匣圖示收進狀態列右邊的 <kbd>‹</kbd>，點一下展開，左鍵右鍵都跟原本一樣。</p></div>
-      <div class="cell"><div class="icon"><span class="chip">1 2 <em>+</em></span></div><h3>一鍵新增 workspace</h3><p>workspace 列尾的 <kbd>+</kbd> 會切到第一個空的桌面。不用記哪個編號還沒用。</p></div>
-      <div class="cell"><div class="icon"><div class="n grad">Auto</div></div><h3>登入就開始平鋪</h3><p>用排程工作在登入時啟動，工作列一出現就開，不必排在「啟動」資料夾裡等一堆常駐程式先跑完；啟動失敗會自動重試。</p></div>
+      <div class="cell"><div class="icon"><div class="mini-tiles"><b></b><b></b><b></b></div></div><div class="ct" data-en="<h3>Gapless tiling</h3><p>No gaps between windows or at the screen edges &mdash; every pixel shows content. The top 40px is kept for the status bar.</p>"><h3>無間距平鋪</h3><p>視窗之間、螢幕邊緣都不留縫，每一個像素都拿來顯示內容；上方 40px 留給狀態列。</p></div></div>
+      <div class="cell"><div class="icon"><div class="float-ico"><b></b><b></b></div></div><div class="ct" data-en="<h3>Floats what should float</h3><p>About 190 community-maintained rules plus a list of common apps (Office, Adobe, Blender, LINE, remote desktop, game launchers): dialogs and small tools never get squeezed into the grid.</p>"><h3>該浮動的自動浮動</h3><p>約 190 條社群維護的規則，加上 Office、Adobe、Blender、LINE、遠端桌面、遊戲平台等常用軟體清單：對話框和小工具不會被硬塞進格子。</p></div></div>
+      <div class="cell"><div class="icon"><span class="chip"><i>⌨</i>注 <em>中</em></span></div><div class="ct" data-en="<h3>Chinese IME indicator</h3><p>The bar shows whether you're on Zhuyin, Cangjie or English, plus the Chinese/English mode toggled with <kbd>Shift</kbd> inside the IME. Updates within 0.2 s.</p>"><h3>繁中輸入法指示器</h3><p>狀態列顯示目前是注音、倉頡還是英文，以及輸入法裡按 <kbd>Shift</kbd> 切換的中英模式，0.2 秒內更新。</p></div></div>
+      <div class="cell"><div class="icon"><div class="tray-ico"><b></b><b></b><b></b><b>‹</b></div></div><div class="ct" data-en="<h3>System tray in one button</h3><p>With the taskbar on auto-hide, tray icons live behind the <kbd>‹</kbd> at the right of the bar. Click to expand; left and right clicks work as usual.</p>"><h3>系統匣收在一個按鈕</h3><p>工作列設成自動隱藏後，系統匣圖示收進狀態列右邊的 <kbd>‹</kbd>，點一下展開，左鍵右鍵都跟原本一樣。</p></div></div>
+      <div class="cell"><div class="icon"><span class="chip">1 2 <em>+</em></span></div><div class="ct" data-en="<h3>New workspace in one click</h3><p>The <kbd>+</kbd> at the end of the workspace list jumps to the first empty desktop &mdash; no need to remember which numbers are free.</p>"><h3>一鍵新增 workspace</h3><p>workspace 列尾的 <kbd>+</kbd> 會切到第一個空的桌面。不用記哪個編號還沒用。</p></div></div>
+      <div class="cell"><div class="icon"><div class="n grad">Auto</div></div><div class="ct" data-en="<h3>Tiling right after login</h3><p>A scheduled task starts GlazeWM as soon as the taskbar appears instead of queuing behind other startup apps, and retries if it fails.</p>"><h3>登入就開始平鋪</h3><p>用排程工作在登入時啟動，工作列一出現就開，不必排在「啟動」資料夾裡等一堆常駐程式先跑完；啟動失敗會自動重試。</p></div></div>
     </div>
   </div>
 </section>
@@ -269,8 +274,8 @@
 <section id="bar">
   <div class="wrap">
     <div class="eyebrow rv">Status bar</div>
-    <h2 class="rv">狀態列上的每一格，都點得到。</h2>
-    <p class="sub rv">以 Zebar 的 <code>with-glazewm</code> 範本為基礎改寫。工作列可以放心設成自動隱藏，常用資訊都在這一條。</p>
+    <h2 class="rv" data-en="Every part of the bar is clickable.">狀態列上的每一格，都點得到。</h2>
+    <p class="sub rv" data-en="Rewritten from Zebar's <code>with-glazewm</code> template. Put the taskbar on auto-hide &mdash; everything you check often is on this one line.">以 Zebar 的 <code>with-glazewm</code> 範本為基礎改寫。工作列可以放心設成自動隱藏，常用資訊都在這一條。</p>
     <div class="anatomy rv">
       <div class="zbar">
         <span class="ws on mark" data-n="1">1</span><span class="ws">2</span><span class="ws">3</span><span class="add mark" data-n="2">+</span>
@@ -286,12 +291,12 @@
       </div>
     </div>
     <div class="legend rv">
-      <div><b>1</b><span><strong>Workspace</strong>點擊切換；有視窗的才會顯示，目前所在的會亮起來。</span></div>
-      <div><b>2</b><span><strong>新增 workspace</strong>切到第一個空的編號；離開時沒放視窗就自動消失。</span></div>
-      <div><b>3</b><span><strong>分割方向</strong>下一個視窗要左右分還是上下分，同 <kbd>Alt</kbd> <kbd>V</kbd>。</span></div>
-      <div><b>4</b><span><strong>輸入法</strong><code>注</code> / <code>倉</code> / <code>EN</code> 加上中英模式 <code>中</code> / <code>英</code>。滑鼠移上去看完整名稱。</span></div>
-      <div><b>5</b><span><strong>系統匣</strong>點擊往左展開所有圖示，滑鼠離開 3 秒自動收起。</span></div>
-      <div><b>·</b><span><strong>其他</strong>時間、網路、CPU、記憶體、電量、天氣；GlazeWM 暫停時會出現 <code>PAUSED</code>。</span></div>
+      <div><b>1</b><span data-en="<strong>Workspace</strong>Click to switch. Only workspaces with windows are shown; the current one is highlighted."><strong>Workspace</strong>點擊切換；有視窗的才會顯示，目前所在的會亮起來。</span></div>
+      <div><b>2</b><span data-en="<strong>New workspace</strong>Jumps to the first free number; it disappears again if you leave it empty."><strong>新增 workspace</strong>切到第一個空的編號；離開時沒放視窗就自動消失。</span></div>
+      <div><b>3</b><span data-en="<strong>Split direction</strong>Whether the next window splits side-by-side or stacked, same as <kbd>Alt</kbd> <kbd>V</kbd>."><strong>分割方向</strong>下一個視窗要左右分還是上下分，同 <kbd>Alt</kbd> <kbd>V</kbd>。</span></div>
+      <div><b>4</b><span data-en="<strong>Input method</strong><code>注</code> (Zhuyin) / <code>倉</code> (Cangjie) / <code>EN</code>, plus the <code>中</code> / <code>英</code> mode. Hover for the full name."><strong>輸入法</strong><code>注</code> / <code>倉</code> / <code>EN</code> 加上中英模式 <code>中</code> / <code>英</code>。滑鼠移上去看完整名稱。</span></div>
+      <div><b>5</b><span data-en="<strong>System tray</strong>Click to expand all icons to the left; collapses 3 s after the mouse leaves."><strong>系統匣</strong>點擊往左展開所有圖示，滑鼠離開 3 秒自動收起。</span></div>
+      <div><b>·</b><span data-en="<strong>Also</strong>Clock, network, CPU, memory, battery, weather; <code>PAUSED</code> appears while GlazeWM is paused."><strong>其他</strong>時間、網路、CPU、記憶體、電量、天氣；GlazeWM 暫停時會出現 <code>PAUSED</code>。</span></div>
     </div>
   </div>
 </section>
@@ -300,25 +305,25 @@
 <section id="keys">
   <div class="wrap">
     <div class="eyebrow rv">Keybindings</div>
-    <h2 class="rv">按住 <span class="grad">Alt</span>，整個桌面都是你的。</h2>
-    <p class="sub rv">GlazeWM 的快捷鍵都以 <kbd>Alt</kbd> 開頭，加上 <kbd>Shift</kbd> 就是「搬移」或系統操作。方向鍵用 Vim 的 <kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd>（← ↓ ↑ →），也可以直接用方向鍵。選一個修飾鍵，滑鼠移到彩色按鍵上看說明。</p>
+    <h2 class="rv" data-en="Hold <span class='grad'>Alt</span> and the whole desktop is yours.">按住 <span class="grad">Alt</span>，整個桌面都是你的。</h2>
+    <p class="sub rv" data-en="Every GlazeWM shortcut starts with <kbd>Alt</kbd>; add <kbd>Shift</kbd> to move things or control the WM. Directions use Vim's <kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> (← ↓ ↑ →), or just the arrow keys. Pick a modifier and hover a colored key.">GlazeWM 的快捷鍵都以 <kbd>Alt</kbd> 開頭，加上 <kbd>Shift</kbd> 就是「搬移」或系統操作。方向鍵用 Vim 的 <kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd>（← ↓ ↑ →），也可以直接用方向鍵。選一個修飾鍵，滑鼠移到彩色按鍵上看說明。</p>
 
     <div class="mods rv" id="mods">
       <button data-m="alt" class="on">Alt</button>
       <button data-m="altshift">Alt + Shift</button>
-      <button data-m="resize">Alt + R 調整模式</button>
-      <button data-m="win">Win（Windows 內建）</button>
+      <button data-m="resize" data-en="Alt + R resize mode">Alt + R 調整模式</button>
+      <button data-m="win" data-en="Win (built into Windows)">Win（Windows 內建）</button>
     </div>
     <div class="kb rv" id="kb"></div>
     <div class="klegend rv">
-      <span><i style="background:var(--a)"></i>焦點</span><span><i style="background:var(--b)"></i>搬移</span>
-      <span><i style="background:var(--c)"></i>Workspace</span><span><i style="background:var(--d)"></i>大小 / 狀態</span>
-      <span><i style="background:var(--r)"></i>WM 控制</span><span><i style="background:var(--w)"></i>開啟 / Windows</span>
+      <span><i style="background:var(--a)"></i><span data-en="Focus">焦點</span></span><span><i style="background:var(--b)"></i><span data-en="Move">搬移</span></span>
+      <span><i style="background:var(--c)"></i><span data-en="Workspace">Workspace</span></span><span><i style="background:var(--d)"></i><span data-en="Size / state">大小 / 狀態</span></span>
+      <span><i style="background:var(--r)"></i><span data-en="WM control">WM 控制</span></span><span><i style="background:var(--w)"></i><span data-en="Launch / Windows">開啟 / Windows</span></span>
     </div>
     <div class="detail rv" id="detail"></div>
     <div class="kb-foot rv">
-      <span>想貼在螢幕旁邊？Cheat Sheet 有 A4 兩頁：GlazeWM + Zebar、Windows 11 生產力快捷鍵。</span>
-      <a class="btn" href="cheatsheet.pdf">下載 PDF</a>
+      <span data-en="Want it next to your monitor? The cheat sheet is two A4 pages: GlazeWM + Zebar, and Windows 11 productivity shortcuts.">想貼在螢幕旁邊？Cheat Sheet 有 A4 兩頁：GlazeWM + Zebar、Windows 11 生產力快捷鍵。</span>
+      <a class="btn" href="cheatsheet.pdf" data-href-en="cheatsheet.en.pdf" data-en="Download PDF">下載 PDF</a>
     </div>
   </div>
 </section>
@@ -327,23 +332,23 @@
 <section id="start">
   <div class="wrap">
     <div class="eyebrow rv">Quick start</div>
-    <h2 class="rv">四個步驟，十五分鐘。</h2>
-    <p class="sub rv">全部在 PowerShell 執行。不需要額外的 runtime：輸入法指示器用 Windows 內建的 .NET Framework 編譯器就能編。</p>
+    <h2 class="rv" data-en="Four steps, fifteen minutes.">四個步驟，十五分鐘。</h2>
+    <p class="sub rv" data-en="Run everything in PowerShell. No extra runtime needed: the IME indicator compiles with the .NET Framework compiler that ships with Windows.">全部在 PowerShell 執行。不需要額外的 runtime：輸入法指示器用 Windows 內建的 .NET Framework 編譯器就能編。</p>
     <div class="steps">
       <div class="stepc rv">
-        <h3>安裝 GlazeWM</h3>
-        <p>Zebar 狀態列會一起安裝。先不要啟動，設定放好再開。</p>
+        <h3 data-en="Install GlazeWM">安裝 GlazeWM</h3>
+        <p data-en="The Zebar status bar is installed with it. Don't start it yet &mdash; put the config in place first.">Zebar 狀態列會一起安裝。先不要啟動，設定放好再開。</p>
         <pre><button class="copy">複製</button>winget install --id glzr-io.glazewm -e</pre>
       </div>
       <div class="stepc rv">
-        <h3>取得設定</h3>
-        <p>也可以在 GitHub 上直接下載 ZIP。</p>
+        <h3 data-en="Get the config">取得設定</h3>
+        <p data-en="Or download the ZIP from GitHub.">也可以在 GitHub 上直接下載 ZIP。</p>
         <pre><button class="copy">複製</button>git clone https://github.com/zac15987/glazewm-config.git
 cd glazewm-config</pre>
       </div>
       <div class="stepc wide rv">
-        <h3>放入設定檔</h3>
-        <p>複製到 GlazeWM / Zebar 讀取的位置。</p>
+        <h3 data-en="Copy the config files">放入設定檔</h3>
+        <p data-en="Copy them to where GlazeWM / Zebar read their config.">複製到 GlazeWM / Zebar 讀取的位置。</p>
         <pre><button class="copy">複製</button>$g = "$env:USERPROFILE\.glzr"
 New-Item -ItemType Directory -Force "$g\glazewm", "$g\zebar" | Out-Null
 Copy-Item .\glazewm\config.yaml "$g\glazewm\config.yaml" -Force
@@ -351,15 +356,15 @@ Copy-Item .\zebar\my-bar "$g\zebar\my-bar" -Recurse -Force
 Copy-Item .\zebar\settings.json "$g\zebar\settings.json" -Force</pre>
       </div>
       <div class="stepc wide rv">
-        <h3>編譯輸入法指示器並啟動</h3>
-        <p>產生約 7KB 的 <code>ime-watch.exe</code>，然後啟動 GlazeWM。</p>
+        <h3 data-en="Build the IME indicator and start">編譯輸入法指示器並啟動</h3>
+        <p data-en="Produces a ~7 KB <code>ime-watch.exe</code>, then starts GlazeWM.">產生約 7KB 的 <code>ime-watch.exe</code>，然後啟動 GlazeWM。</p>
         <pre><button class="copy">複製</button>$csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 $out = "$env:USERPROFILE\.glzr\zebar\my-bar\ime-watch.exe"
 &amp; $csc /nologo /optimize /target:winexe /out:$out .\tools\ime-watch\ime-watch.cs
 Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
       </div>
     </div>
-    <p class="note rv">⚠ 狀態列設定裡的 ime-watch 路徑是寫死的，使用者資料夾名稱不同時要替換一次（一段指令），另外建議設定登入自動啟動與工作列自動隱藏。完整步驟、驗證清單與移除方式見 <a href="https://github.com/zac15987/glazewm-config/blob/main/docs/setup-new-machine.md">新電腦部署指南</a>。</p>
+    <p class="note rv" data-en="⚠ The ime-watch path in the status bar config is hard-coded; if your user folder has a different name, replace it once (a single command). Setting up autostart at login and taskbar auto-hide is also recommended. Full steps, a checklist and uninstall instructions are in the <a href='https://github.com/zac15987/glazewm-config/blob/main/docs/setup-new-machine.md'>setup guide</a> (Chinese).">⚠ 狀態列設定裡的 ime-watch 路徑是寫死的，使用者資料夾名稱不同時要替換一次（一段指令），另外建議設定登入自動啟動與工作列自動隱藏。完整步驟、驗證清單與移除方式見 <a href="https://github.com/zac15987/glazewm-config/blob/main/docs/setup-new-machine.md">新電腦部署指南</a>。</p>
   </div>
 </section>
 
@@ -367,11 +372,11 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
 <section id="tips">
   <div class="wrap">
     <div class="eyebrow rv">Before you start</div>
-    <h2 class="rv">用之前先知道這幾件事。</h2>
+    <h2 class="rv" data-en="Good to know before you start.">用之前先知道這幾件事。</h2>
     <div class="tips">
-      <div class="tip warn rv"><h3>暫停用 <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>P</kbd></h3><p>不要用 <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>E</kbd>（結束）來暫停：其他 workspace 的視窗會卡在隱藏狀態，只能關掉重開。玩遊戲或遇到快捷鍵衝突時，用暫停就好。</p></div>
-      <div class="tip rv"><h3>有些 Alt 快捷鍵會被接管</h3><p>GlazeWM 的快捷鍵是全域的，<kbd>Alt</kbd> <kbd>Enter</kbd>（內容）、<kbd>Alt</kbd> <kbd>Space</kbd>（視窗選單）、<kbd>Alt</kbd> <kbd>F</kbd> 會改成 GlazeWM 的功能。</p></div>
-      <div class="tip rv"><h3>重開機不會還原排版</h3><p>GlazeWM 沒有工作階段還原，重開機後視窗不會回到原本的 workspace。習慣把固定用途放在固定編號（例如 1 寫程式、2 瀏覽器）會好很多。</p></div>
+      <div class="tip warn rv"><div data-en="<h3>Pause with <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>P</kbd></h3><p>Don't use <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>E</kbd> (exit) to pause: windows on other workspaces stay hidden and have to be closed and reopened. For games or shortcut conflicts, just pause.</p>"><h3>暫停用 <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>P</kbd></h3><p>不要用 <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>E</kbd>（結束）來暫停：其他 workspace 的視窗會卡在隱藏狀態，只能關掉重開。玩遊戲或遇到快捷鍵衝突時，用暫停就好。</p></div></div>
+      <div class="tip rv"><div data-en="<h3>Some Alt shortcuts are taken</h3><p>GlazeWM shortcuts are global: <kbd>Alt</kbd> <kbd>Enter</kbd> (properties), <kbd>Alt</kbd> <kbd>Space</kbd> (window menu) and <kbd>Alt</kbd> <kbd>F</kbd> now do GlazeWM things.</p>"><h3>有些 Alt 快捷鍵會被接管</h3><p>GlazeWM 的快捷鍵是全域的，<kbd>Alt</kbd> <kbd>Enter</kbd>（內容）、<kbd>Alt</kbd> <kbd>Space</kbd>（視窗選單）、<kbd>Alt</kbd> <kbd>F</kbd> 會改成 GlazeWM 的功能。</p></div></div>
+      <div class="tip rv"><div data-en="<h3>Layouts aren't restored on reboot</h3><p>GlazeWM has no session restore; after a reboot windows don't return to their workspaces. Giving each workspace a fixed purpose (1 for code, 2 for the browser…) helps a lot.</p>"><h3>重開機不會還原排版</h3><p>GlazeWM 沒有工作階段還原，重開機後視窗不會回到原本的 workspace。習慣把固定用途放在固定編號（例如 1 寫程式、2 瀏覽器）會好很多。</p></div></div>
     </div>
   </div>
 </section>
@@ -380,23 +385,23 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
 <section id="compare">
   <div class="wrap">
     <div class="eyebrow rv">Why GlazeWM</div>
-    <h2 class="rv">為什麼是 GlazeWM？</h2>
-    <p class="sub rv">Windows 上主要的幾個選擇都試過。工作用免費、規則夠彈性、狀態列可以自己寫，是最後選它的原因。</p>
+    <h2 class="rv" data-en="Why GlazeWM?">為什麼是 GlazeWM？</h2>
+    <p class="sub rv" data-en="I tried the main options on Windows. Free for work use, flexible rules and a status bar you can write yourself are why it won.">Windows 上主要的幾個選擇都試過。工作用免費、規則夠彈性、狀態列可以自己寫，是最後選它的原因。</p>
     <div class="compare-wrap rv">
       <table>
         <thead><tr><th></th><th class="us">GlazeWM</th><th>komorebi</th><th>FancyWM</th><th>FancyZones</th></tr></thead>
         <tbody>
-          <tr><th>類型</th><td class="us">自動平鋪（i3 風格）</td><td>自動平鋪（多種版面）</td><td>動態自動平鋪</td><td>手動分區</td></tr>
-          <tr><th>工作用</th><td class="us"><span class="yes">✓ 免費</span>（GPL-3.0）</td><td><span class="no">✗ 需付費</span></td><td><span class="yes">✓ 免費</span></td><td><span class="yes">✓ 免費</span></td></tr>
-          <tr><th>操作方式</th><td class="us">鍵盤為主</td><td>鍵盤 / CLI</td><td>滑鼠＋鍵盤</td><td>滑鼠拖曳</td></tr>
-          <tr><th>設定</th><td class="us">YAML</td><td>JSON + CLI</td><td>GUI</td><td>GUI</td></tr>
-          <tr><th>視窗規則</th><td class="us">程序 / 類別 / 標題，支援 regex</td><td>最完整</td><td>只能逐一手動</td><td>—</td></tr>
-          <tr><th>狀態列</th><td class="us">Zebar（HTML/JS，可自訂）</td><td>komorebi-bar</td><td>無</td><td>無</td></tr>
-          <tr><th>上手難度</th><td class="us">中</td><td>高</td><td>低</td><td>最低</td></tr>
+          <tr><th data-en="Type">類型</th><td class="us" data-en="Auto tiling (i3-style)">自動平鋪（i3 風格）</td><td data-en="Auto tiling (many layouts)">自動平鋪（多種版面）</td><td data-en="Dynamic auto tiling">動態自動平鋪</td><td data-en="Manual zones">手動分區</td></tr>
+          <tr><th data-en="Work use">工作用</th><td class="us"><span data-en="<span class='yes'>✓ Free</span> (GPL-3.0)"><span class="yes">✓ 免費</span>（GPL-3.0）</span></td><td><span class="no" data-en="✗ Paid">✗ 需付費</span></td><td><span class="yes" data-en="✓ Free">✓ 免費</span></td><td><span class="yes" data-en="✓ Free">✓ 免費</span></td></tr>
+          <tr><th data-en="Control">操作方式</th><td class="us" data-en="Keyboard-first">鍵盤為主</td><td data-en="Keyboard / CLI">鍵盤 / CLI</td><td data-en="Mouse + keyboard">滑鼠＋鍵盤</td><td data-en="Mouse drag">滑鼠拖曳</td></tr>
+          <tr><th data-en="Config">設定</th><td class="us">YAML</td><td>JSON + CLI</td><td>GUI</td><td>GUI</td></tr>
+          <tr><th data-en="Window rules">視窗規則</th><td class="us" data-en="Process / class / title, regex">程序 / 類別 / 標題，支援 regex</td><td data-en="Most complete">最完整</td><td data-en="Manual, one by one">只能逐一手動</td><td>—</td></tr>
+          <tr><th data-en="Status bar">狀態列</th><td class="us" data-en="Zebar (HTML/JS, customizable)">Zebar（HTML/JS，可自訂）</td><td data-en="komorebi-bar">komorebi-bar</td><td data-en="None">無</td><td data-en="None">無</td></tr>
+          <tr><th data-en="Learning curve">上手難度</th><td class="us" data-en="Medium">中</td><td data-en="High">高</td><td data-en="Low">低</td><td data-en="Lowest">最低</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note rv">完整比較與各自的優缺點：<a href="https://github.com/zac15987/glazewm-config/blob/main/docs/tiling-wm-comparison.md">平鋪視窗管理器比較</a>。</p>
+    <p class="note rv" data-en="Full comparison with pros and cons: <a href='https://github.com/zac15987/glazewm-config/blob/main/docs/tiling-wm-comparison.md'>tiling WM comparison</a> (Chinese).">完整比較與各自的優缺點：<a href="https://github.com/zac15987/glazewm-config/blob/main/docs/tiling-wm-comparison.md">平鋪視窗管理器比較</a>。</p>
   </div>
 </section>
 
@@ -404,15 +409,15 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
 <section id="docs">
   <div class="wrap">
     <div class="eyebrow rv">Docs</div>
-    <h2 class="rv">文件</h2>
+    <h2 class="rv" data-en="Docs">文件</h2>
     <div class="docs">
-      <a class="doc big rv" href="cheatsheet.pdf">
-        <div><div class="t">PDF · A4 橫向 · 2 頁</div><h3>Cheat Sheet</h3><p>GlazeWM + Zebar 操作、Windows 11 生產力快捷鍵。印出來貼在螢幕旁，一週就記住。也有 <span style="text-decoration:underline" onclick="event.preventDefault();location.href='cheatsheet.html'">網頁版</span>。</p></div>
+      <a class="doc big rv" href="cheatsheet.pdf" data-href-en="cheatsheet.en.pdf">
+        <div data-en="<div class='t'>PDF · A4 landscape · 2 pages</div><h3>Cheat Sheet</h3><p>GlazeWM + Zebar controls and Windows 11 productivity shortcuts. Print it, stick it next to your screen, and you'll know them in a week. Also available as a <span style='text-decoration:underline' onclick='event.preventDefault();location.href=&quot;cheatsheet.en.html&quot;'>web page</span>.</p>"><div class="t">PDF · A4 橫向 · 2 頁</div><h3>Cheat Sheet</h3><p>GlazeWM + Zebar 操作、Windows 11 生產力快捷鍵。印出來貼在螢幕旁，一週就記住。也有 <span style="text-decoration:underline" onclick="event.preventDefault();location.href='cheatsheet.html'">網頁版</span>。</p></div>
         <div class="sheet"></div>
       </a>
-      <a class="doc rv" href="https://github.com/zac15987/glazewm-config/blob/main/docs/setup-new-machine.md"><div class="t">setup-new-machine.md</div><h3>新電腦部署指南</h3><p>從零安裝、路徑替換、開機啟動、工作列自動隱藏、驗證清單、移除。</p></a>
-      <a class="doc rv" href="https://github.com/zac15987/glazewm-config/blob/main/docs/zebar-ime-indicator.md"><div class="t">zebar-ime-indicator.md</div><h3>輸入法指示器怎麼做的</h3><p>TSF、IMM32、為什麼每次輪詢都要開新執行緒，以及踩過的坑。</p></a>
-      <a class="doc rv" href="https://github.com/zac15987/glazewm-config/blob/main/CHANGELOG.md"><div class="t">CHANGELOG.md</div><h3>變更紀錄</h3><p>每次更新改了什麼、為什麼改。</p></a>
+      <a class="doc rv" href="https://github.com/zac15987/glazewm-config/blob/main/docs/setup-new-machine.md"><div class="t">setup-new-machine.md</div><div data-en="<h3>Setup guide (Chinese)</h3><p>Install from scratch, path replacement, autostart, taskbar auto-hide, checklist, uninstall.</p>"><h3>新電腦部署指南</h3><p>從零安裝、路徑替換、開機啟動、工作列自動隱藏、驗證清單、移除。</p></div></a>
+      <a class="doc rv" href="https://github.com/zac15987/glazewm-config/blob/main/docs/zebar-ime-indicator.md"><div class="t">zebar-ime-indicator.md</div><div data-en="<h3>How the IME indicator works (Chinese)</h3><p>TSF, IMM32, why every poll needs a fresh thread, and the pitfalls along the way.</p>"><h3>輸入法指示器怎麼做的</h3><p>TSF、IMM32、為什麼每次輪詢都要開新執行緒，以及踩過的坑。</p></div></a>
+      <a class="doc rv" href="https://github.com/zac15987/glazewm-config/blob/main/CHANGELOG.md"><div class="t">CHANGELOG.md</div><div data-en="<h3>Changelog (Chinese)</h3><p>What changed in each update, and why.</p>"><h3>變更紀錄</h3><p>每次更新改了什麼、為什麼改。</p></div></a>
     </div>
   </div>
 </section>
@@ -420,11 +425,46 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
 <footer>
   <div class="wrap">
     <span>© 2026 zac15987 · <a href="https://github.com/zac15987/glazewm-config/blob/main/LICENSE">GPL-3.0</a></span>
-    <span>建立在 <a href="https://github.com/glzr-io/glazewm">GlazeWM</a>、<a href="https://github.com/glzr-io/zebar">Zebar</a> 與 <a href="https://github.com/LGUG2Z/komorebi-application-specific-configuration">komorebi 社群規則</a> 之上</span>
+    <span data-en="Built on <a href='https://github.com/glzr-io/glazewm'>GlazeWM</a>, <a href='https://github.com/glzr-io/zebar'>Zebar</a> and the <a href='https://github.com/LGUG2Z/komorebi-application-specific-configuration'>komorebi community rules</a>">建立在 <a href="https://github.com/glzr-io/glazewm">GlazeWM</a>、<a href="https://github.com/glzr-io/zebar">Zebar</a> 與 <a href="https://github.com/LGUG2Z/komorebi-application-specific-configuration">komorebi 社群規則</a> 之上</span>
   </div>
 </footer>
 
 <script>
+  /* ---------- language ---------- */
+  // 靜態文字：元素的 data-en 放英文 HTML，原本的中文在第一次切換時存到 data-zh。
+  // 動態文字：用 L('中文', 'English')，顯示時用 tr() 取目前語言。
+  const qsLang = new URLSearchParams(location.search).get('lang');
+  let lang = ['zh', 'en'].includes(qsLang) ? qsLang : (localStorage.getItem('lang') || (/^zh/i.test(navigator.language) ? 'zh' : 'en'));
+  const L = (zh, en) => ({ zh, en });
+  const tr = x => (x && typeof x === 'object') ? x[lang] : x;
+  const META = {
+    title: L('glazewm-config · 讓 Windows 視窗自己排好', 'glazewm-config · Tiling windows on Windows, ready to use'),
+    desc: L('開箱即用的 GlazeWM + Zebar 設定：無間距平鋪、智慧浮動規則、繁體中文輸入法指示器、系統匣收納、可列印 Cheat Sheet。',
+            'A ready-to-use GlazeWM + Zebar setup: gapless tiling, smart floating rules, a Chinese IME indicator, a collapsible system tray and a printable cheat sheet.'),
+  };
+  const onLang = [];
+  function applyLang() {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (el.dataset.zh === undefined) el.dataset.zh = el.innerHTML;
+      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.zh;
+    });
+    document.querySelectorAll('[data-href-en]').forEach(el => {
+      if (el.dataset.hrefZh === undefined) el.dataset.hrefZh = el.getAttribute('href');
+      el.setAttribute('href', lang === 'en' ? el.dataset.hrefEn : el.dataset.hrefZh);
+    });
+    document.title = tr(META.title);
+    document.querySelector('meta[name=description]').content = tr(META.desc);
+    document.getElementById('langbtn').textContent = lang === 'en' ? '中文' : 'EN';
+    onLang.forEach(f => f());
+  }
+  document.getElementById('langbtn').onclick = () => {
+    lang = lang === 'en' ? 'zh' : 'en';
+    localStorage.setItem('lang', lang);
+    const u = new URL(location); u.searchParams.delete('lang'); history.replaceState(null, '', u);
+    applyLang();
+  };
+
   /* ---------- nav border on scroll ---------- */
   const nav = document.getElementById('nav');
   addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), { passive: true });
@@ -441,29 +481,31 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
 
   /* ---------- hero: tiling demo ---------- */
   const stage = document.getElementById('stage'), tip = document.getElementById('tip');
-  const apps = [['VS Code', '#4b73ff'], ['Terminal', '#2fd3a6'], ['瀏覽器', '#ffb224'], ['筆記', '#ff6fae']];
+  const apps = [['VS Code', '#4b73ff'], ['Terminal', '#2fd3a6'], [L('瀏覽器', 'Browser'), '#ffb224'], [L('筆記', 'Notes'), '#ff6fae']];
   const wins = apps.map(([name, color]) => {
     const w = document.createElement('div'); w.className = 'win'; w.style.opacity = 0;
     let lines = '';
     for (let i = 0; i < 7; i++) lines += `<span style="width:${35 + Math.round(Math.random() * 60)}%"></span>`;
-    w.innerHTML = `<header><i style="background:${color}"></i>${name}</header><div class="body">${lines}</div>`;
+    w.innerHTML = `<header><i style="background:${color}"></i><span class="wn"></span></header><div class="body">${lines}</div>`;
+    w.querySelector('.wn').textContent = tr(name); onLang.push(() => w.querySelector('.wn').textContent = tr(name));
     stage.appendChild(w); return w;
   });
   const K = (...ks) => ks.map(k => `<kbd>${k}</kbd>`).join('');
   // each step: which windows are on screen (index -> [x, y, w, h] in %), focused index, workspace
   const steps = [
-    { t: K('Alt', 'Enter') + '&nbsp; 開一個視窗，自動填滿', ws: 1, f: 0, L: { 0: [0, 0, 100, 100] } },
-    { t: K('Alt', 'Enter') + '&nbsp; 再開一個，自動對半', ws: 1, f: 1, L: { 0: [0, 0, 50, 100], 1: [50, 0, 50, 100] } },
-    { t: K('Alt', 'V') + '&nbsp; 下一個改成上下分割', ws: 1, f: 2, L: { 0: [0, 0, 50, 100], 1: [50, 0, 50, 50], 2: [50, 50, 50, 50] } },
-    { t: K('Alt', 'H') + '&nbsp; 焦點移到左邊', ws: 1, f: 0, L: { 0: [0, 0, 50, 100], 1: [50, 0, 50, 50], 2: [50, 50, 50, 50] } },
-    { t: K('Alt', 'P') + '&nbsp; 加寬，連按幾次', ws: 1, f: 0, L: { 0: [0, 0, 62, 100], 1: [62, 0, 38, 50], 2: [62, 50, 38, 50] } },
-    { t: K('Alt', 'Shift', 'L') + '&nbsp; 把視窗搬到右邊', ws: 1, f: 0, L: { 1: [0, 0, 38, 50], 2: [0, 50, 38, 50], 0: [38, 0, 62, 100] } },
-    { t: K('Alt', 'Shift', '2') + '&nbsp; 丟到 workspace 2', ws: 2, f: 0, L: { 0: [0, 0, 100, 100] } },
-    { t: K('Alt', 'Enter') + '&nbsp; 在新桌面開筆記', ws: 2, f: 3, L: { 0: [0, 0, 50, 100], 3: [50, 0, 50, 100] } },
-    { t: K('Alt', '1') + '&nbsp; 切回 workspace 1，排版都還在', ws: 1, f: 1, L: { 1: [0, 0, 100, 50], 2: [0, 50, 100, 50] } },
+    { t: [K('Alt', 'Enter'), L('開一個視窗，自動填滿', 'Open a window, it fills the screen')], ws: 1, f: 0, L: { 0: [0, 0, 100, 100] } },
+    { t: [K('Alt', 'Enter'), L('再開一個，自動對半', 'Open another, they split in half')], ws: 1, f: 1, L: { 0: [0, 0, 50, 100], 1: [50, 0, 50, 100] } },
+    { t: [K('Alt', 'V'), L('下一個改成上下分割', 'Next one splits vertically')], ws: 1, f: 2, L: { 0: [0, 0, 50, 100], 1: [50, 0, 50, 50], 2: [50, 50, 50, 50] } },
+    { t: [K('Alt', 'H'), L('焦點移到左邊', 'Focus moves left')], ws: 1, f: 0, L: { 0: [0, 0, 50, 100], 1: [50, 0, 50, 50], 2: [50, 50, 50, 50] } },
+    { t: [K('Alt', 'P'), L('加寬，連按幾次', 'Wider, press a few times')], ws: 1, f: 0, L: { 0: [0, 0, 62, 100], 1: [62, 0, 38, 50], 2: [62, 50, 38, 50] } },
+    { t: [K('Alt', 'Shift', 'L'), L('把視窗搬到右邊', 'Move the window right')], ws: 1, f: 0, L: { 1: [0, 0, 38, 50], 2: [0, 50, 38, 50], 0: [38, 0, 62, 100] } },
+    { t: [K('Alt', 'Shift', '2'), L('丟到 workspace 2', 'Send to workspace 2')], ws: 2, f: 0, L: { 0: [0, 0, 100, 100] } },
+    { t: [K('Alt', 'Enter'), L('在新桌面開筆記', 'Open notes on the new desktop')], ws: 2, f: 3, L: { 0: [0, 0, 50, 100], 3: [50, 0, 50, 100] } },
+    { t: [K('Alt', '1'), L('切回 workspace 1，排版都還在', 'Back to workspace 1, layout intact')], ws: 1, f: 1, L: { 1: [0, 0, 100, 50], 2: [0, 50, 100, 50] } },
   ];
-  let k = 0, timer = null;
-  function render() {
+  let k = 0, timer = null, shown = 0;
+  function render(redraw) {
+    if (redraw) k = shown; else shown = k;
     const s = steps[k];
     wins.forEach((w, i) => {
       const L = s.L[i];
@@ -471,16 +513,19 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
       Object.assign(w.style, { opacity: 1, transform: 'none', left: `calc(${L[0]}% + 4px)`, top: `calc(${L[1]}% + 4px)`, width: `calc(${L[2]}% - 8px)`, height: `calc(${L[3]}% - 8px)` });
       w.classList.toggle('focus', i === s.f);
     });
-    tip.innerHTML = `<span class="step">${k + 1}/${steps.length}</span>${s.t}`;
+    tip.innerHTML = `<span class="step">${k + 1}/${steps.length}</span>${s.t[0]}&nbsp; ${tr(s.t[1])}`;
     document.getElementById('ws1').classList.toggle('on', s.ws === 1);
     document.getElementById('ws2').classList.toggle('on', s.ws === 2);
     k = (k + 1) % steps.length;
   }
   const play = document.getElementById('play');
-  function start() { render(); timer = setInterval(render, 2300); play.textContent = '❚❚ 暫停'; }
-  function stop() { clearInterval(timer); timer = null; play.textContent = '▶ 播放'; }
+  const PLAY = { on: L('❚❚ 暫停', '❚❚ Pause'), off: L('▶ 播放', '▶ Play') };
+  const playLabel = () => play.textContent = tr(timer ? PLAY.on : PLAY.off);
+  function start() { timer = setInterval(() => render(), 2300); render(); playLabel(); }
+  function stop() { clearInterval(timer); timer = null; playLabel(); }
   play.onclick = () => timer ? stop() : start();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(); play.textContent = '▶ 播放'; } else start();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { render(); playLabel(); } else start();
+  onLang.push(() => { render(true); playLabel(); });
 
   /* ---------- interactive keyboard ---------- */
   const rows = [
@@ -491,56 +536,89 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
     [['Ctrl', 'w15'], ['Win', 'w15'], ['Alt', 'w15'], ['Space', 'w6'], ['Alt', 'w15'], ['Win', 'w15'], ['Ctrl', 'w15']],
   ];
   const nums = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
-  // [category, short label, long description]
+  // [category, short label, long description]；文字用 L('中文', 'English')
   const MAP = {
     alt: {
-      H: ['a', '焦點 ←', '焦點移到左邊的視窗'], J: ['a', '焦點 ↓', '焦點移到下面的視窗'], K: ['a', '焦點 ↑', '焦點移到上面的視窗'], L: ['a', '焦點 →', '焦點移到右邊的視窗'],
-      Space: ['a', '平鋪 ↔ 浮動 焦點', '在平鋪視窗與浮動視窗之間切換焦點'],
-      V: ['d', '切換分割方向', '下一個開啟的視窗改成左右分割或上下分割'], T: ['d', '切回平鋪', '把浮動或全螢幕的視窗放回格子裡'],
-      F: ['d', '全螢幕', '切換全螢幕'], M: ['d', '最小化', '最小化目前視窗'],
-      U: ['d', '寬 −2%', '目前視窗寬度 −2%'], P: ['d', '寬 +2%', '目前視窗寬度 +2%'], I: ['d', '高 −2%', '目前視窗高度 −2%'], O: ['d', '高 +2%', '目前視窗高度 +2%'],
-      R: ['d', '調整模式', '進入調整模式：用 H J K L 連續調大小，Esc 或 Enter 離開（選上方「Alt + R 調整模式」看細節）'],
-      D: ['c', '上一個 WS', '回到上一個使用的 workspace'], A: ['c', '前一個有視窗', '切到前一個有視窗的 workspace'], S: ['c', '下一個有視窗', '切到下一個有視窗的 workspace'],
-      Enter: ['w', '開 Terminal', '開啟 Windows Terminal'],
-      ...Object.fromEntries(nums.map(n => [n, ['c', `WS ${n}`, `切到 workspace ${n}；沒在用的編號就是新的空桌面`]])),
+      H: ['a', L('焦點 ←', 'Focus ←'), L('焦點移到左邊的視窗', 'Focus the window to the left')],
+      J: ['a', L('焦點 ↓', 'Focus ↓'), L('焦點移到下面的視窗', 'Focus the window below')],
+      K: ['a', L('焦點 ↑', 'Focus ↑'), L('焦點移到上面的視窗', 'Focus the window above')],
+      L: ['a', L('焦點 →', 'Focus →'), L('焦點移到右邊的視窗', 'Focus the window to the right')],
+      Space: ['a', L('平鋪 ↔ 浮動 焦點', 'Tiled ↔ floating focus'), L('在平鋪視窗與浮動視窗之間切換焦點', 'Switch focus between tiled and floating windows')],
+      V: ['d', L('切換分割方向', 'Toggle split'), L('下一個開啟的視窗改成左右分割或上下分割', 'The next window splits side-by-side or stacked')],
+      T: ['d', L('切回平鋪', 'Tile again'), L('把浮動或全螢幕的視窗放回格子裡', 'Put a floating or fullscreen window back into the grid')],
+      F: ['d', L('全螢幕', 'Fullscreen'), L('切換全螢幕', 'Toggle fullscreen')],
+      M: ['d', L('最小化', 'Minimize'), L('最小化目前視窗', 'Minimize the current window')],
+      U: ['d', L('寬 −2%', 'Width −2%'), L('目前視窗寬度 −2%', 'Current window width −2%')],
+      P: ['d', L('寬 +2%', 'Width +2%'), L('目前視窗寬度 +2%', 'Current window width +2%')],
+      I: ['d', L('高 −2%', 'Height −2%'), L('目前視窗高度 −2%', 'Current window height −2%')],
+      O: ['d', L('高 +2%', 'Height +2%'), L('目前視窗高度 +2%', 'Current window height +2%')],
+      R: ['d', L('調整模式', 'Resize mode'), L('進入調整模式：用 H J K L 連續調大小，Esc 或 Enter 離開（選上方「Alt + R 調整模式」看細節）', 'Enter resize mode: H J K L resize repeatedly, Esc or Enter exits (pick “Alt + R resize mode” above for details)')],
+      D: ['c', L('上一個 WS', 'Last WS'), L('回到上一個使用的 workspace', 'Back to the previously used workspace')],
+      A: ['c', L('前一個有視窗', 'Prev active'), L('切到前一個有視窗的 workspace', 'Previous workspace that has windows')],
+      S: ['c', L('下一個有視窗', 'Next active'), L('切到下一個有視窗的 workspace', 'Next workspace that has windows')],
+      Enter: ['w', L('開 Terminal', 'Terminal'), L('開啟 Windows Terminal', 'Open Windows Terminal')],
+      ...Object.fromEntries(nums.map(n => [n, ['c', `WS ${n}`, L(`切到 workspace ${n}；沒在用的編號就是新的空桌面`, `Go to workspace ${n}; an unused number is a fresh empty desktop`)]])),
     },
     altshift: {
-      H: ['b', '搬 ←', '把視窗往左搬'], J: ['b', '搬 ↓', '把視窗往下搬（可插到其他視窗下方）'], K: ['b', '搬 ↑', '把視窗往上搬（可插到其他視窗上方）'], L: ['b', '搬 →', '把視窗往右搬'],
-      Space: ['d', '浮動 ↔ 平鋪', '切換目前視窗為浮動（置中）或平鋪'],
-      Q: ['r', '關閉視窗', '關閉目前視窗'], P: ['r', '暫停 WM', '暫停 / 恢復 GlazeWM。玩遊戲或快捷鍵衝突時用'], R: ['r', '重新載入', '重新載入設定檔'],
-      W: ['r', '重新排版', '畫面亂掉時重新排版'], E: ['r', '結束 ⚠', '結束 GlazeWM。⚠ 其他 workspace 的視窗會卡在隱藏狀態，暫停請用 Alt + Shift + P'],
-      A: ['b', 'WS → 左螢幕', '整個 workspace 搬到左邊的螢幕（多螢幕）'], F: ['b', 'WS → 右螢幕', '整個 workspace 搬到右邊的螢幕（多螢幕）'],
-      D: ['b', 'WS → 上螢幕', '整個 workspace 搬到上面的螢幕（多螢幕）'], S: ['b', 'WS → 下螢幕', '整個 workspace 搬到下面的螢幕（多螢幕）'],
-      ...Object.fromEntries(nums.map(n => [n, ['b', `丟到 WS ${n}`, `把視窗丟到 workspace ${n} 並跟過去`]])),
+      H: ['b', L('搬 ←', 'Move ←'), L('把視窗往左搬', 'Move the window left')],
+      J: ['b', L('搬 ↓', 'Move ↓'), L('把視窗往下搬（可插到其他視窗下方）', 'Move the window down (can slot under another window)')],
+      K: ['b', L('搬 ↑', 'Move ↑'), L('把視窗往上搬（可插到其他視窗上方）', 'Move the window up (can slot above another window)')],
+      L: ['b', L('搬 →', 'Move →'), L('把視窗往右搬', 'Move the window right')],
+      Space: ['d', L('浮動 ↔ 平鋪', 'Float ↔ tile'), L('切換目前視窗為浮動（置中）或平鋪', 'Toggle the current window between floating (centered) and tiled')],
+      Q: ['r', L('關閉視窗', 'Close'), L('關閉目前視窗', 'Close the current window')],
+      P: ['r', L('暫停 WM', 'Pause WM'), L('暫停 / 恢復 GlazeWM。玩遊戲或快捷鍵衝突時用', 'Pause / resume GlazeWM. Use it for games or shortcut conflicts')],
+      R: ['r', L('重新載入', 'Reload'), L('重新載入設定檔', 'Reload the config file')],
+      W: ['r', L('重新排版', 'Redraw'), L('畫面亂掉時重新排版', 'Re-apply the layout when things look off')],
+      E: ['r', L('結束 ⚠', 'Exit ⚠'), L('結束 GlazeWM。⚠ 其他 workspace 的視窗會卡在隱藏狀態，暫停請用 Alt + Shift + P', 'Exit GlazeWM. ⚠ Windows on other workspaces stay hidden; to pause, use Alt + Shift + P')],
+      A: ['b', L('WS → 左螢幕', 'WS → left'), L('整個 workspace 搬到左邊的螢幕（多螢幕）', 'Move the whole workspace to the left monitor (multi-monitor)')],
+      F: ['b', L('WS → 右螢幕', 'WS → right'), L('整個 workspace 搬到右邊的螢幕（多螢幕）', 'Move the whole workspace to the right monitor (multi-monitor)')],
+      D: ['b', L('WS → 上螢幕', 'WS → up'), L('整個 workspace 搬到上面的螢幕（多螢幕）', 'Move the whole workspace to the monitor above (multi-monitor)')],
+      S: ['b', L('WS → 下螢幕', 'WS → down'), L('整個 workspace 搬到下面的螢幕（多螢幕）', 'Move the whole workspace to the monitor below (multi-monitor)')],
+      ...Object.fromEntries(nums.map(n => [n, ['b', L(`丟到 WS ${n}`, `To WS ${n}`), L(`把視窗丟到 workspace ${n} 並跟過去`, `Send the window to workspace ${n} and follow it`)]])),
     },
     resize: {
-      H: ['d', '寬 −2%', '寬度 −2%，可以連按'], L: ['d', '寬 +2%', '寬度 +2%，可以連按'], K: ['d', '高 +2%', '高度 +2%，可以連按'], J: ['d', '高 −2%', '高度 −2%，可以連按'],
-      Enter: ['r', '離開', '離開調整模式'], Esc: ['r', '離開', '離開調整模式'],
+      H: ['d', L('寬 −2%', 'Width −2%'), L('寬度 −2%，可以連按', 'Width −2%, repeatable')],
+      L: ['d', L('寬 +2%', 'Width +2%'), L('寬度 +2%，可以連按', 'Width +2%, repeatable')],
+      K: ['d', L('高 +2%', 'Height +2%'), L('高度 +2%，可以連按', 'Height +2%, repeatable')],
+      J: ['d', L('高 −2%', 'Height −2%'), L('高度 −2%，可以連按', 'Height −2%, repeatable')],
+      Enter: ['r', L('離開', 'Exit'), L('離開調整模式', 'Leave resize mode')],
+      Esc: ['r', L('離開', 'Exit'), L('離開調整模式', 'Leave resize mode')],
     },
     win: {
-      L: ['w', '鎖定', '鎖定電腦'], E: ['w', '檔案總管', '開啟檔案總管'], R: ['w', '執行', '執行對話框（cmd、services.msc…）'], I: ['w', '設定', '開啟設定'],
-      V: ['w', '剪貼簿歷程', '剪貼簿歷程，可以釘選常用文字'], A: ['w', '快速設定', 'Wi-Fi、藍牙、音量'], N: ['w', '通知', '通知中心與行事曆'],
-      B: ['w', '系統匣', '焦點移到系統匣，Enter 展開、方向鍵選擇'], P: ['w', '投影', '投影 / 延伸螢幕'], H: ['w', '語音輸入', '語音輸入'],
-      X: ['w', '進階選單', '進階選單。依序按 U → U 關機、U → R 重新啟動、U → S 睡眠'], '.': ['w', '表情符號', '表情符號與特殊符號'],
-      S: ['w', '搜尋', '搜尋。加 Shift（Win + Shift + S）是框選截圖'], D: ['w', '桌面', '顯示桌面'], Space: ['w', '切換語言', '切換輸入語言'],
+      L: ['w', L('鎖定', 'Lock'), L('鎖定電腦', 'Lock the PC')],
+      E: ['w', L('檔案總管', 'Explorer'), L('開啟檔案總管', 'Open File Explorer')],
+      R: ['w', L('執行', 'Run'), L('執行對話框（cmd、services.msc…）', 'Run dialog (cmd, services.msc…)')],
+      I: ['w', L('設定', 'Settings'), L('開啟設定', 'Open Settings')],
+      V: ['w', L('剪貼簿歷程', 'Clipboard'), L('剪貼簿歷程，可以釘選常用文字', 'Clipboard history; pin text you use often')],
+      A: ['w', L('快速設定', 'Quick settings'), L('Wi-Fi、藍牙、音量', 'Wi-Fi, Bluetooth, volume')],
+      N: ['w', L('通知', 'Notifications'), L('通知中心與行事曆', 'Notification center and calendar')],
+      B: ['w', L('系統匣', 'Tray'), L('焦點移到系統匣，Enter 展開、方向鍵選擇', 'Focus the system tray; Enter expands, arrows select')],
+      P: ['w', L('投影', 'Project'), L('投影 / 延伸螢幕', 'Project / extend displays')],
+      H: ['w', L('語音輸入', 'Dictation'), L('語音輸入', 'Voice typing')],
+      X: ['w', L('進階選單', 'Power menu'), L('進階選單。依序按 U → U 關機、U → R 重新啟動、U → S 睡眠', 'Power user menu. Then U → U shuts down, U → R restarts, U → S sleeps')],
+      '.': ['w', L('表情符號', 'Emoji'), L('表情符號與特殊符號', 'Emoji and symbols')],
+      S: ['w', L('搜尋', 'Search'), L('搜尋。加 Shift（Win + Shift + S）是框選截圖', 'Search. With Shift (Win + Shift + S) it takes a region screenshot')],
+      D: ['w', L('桌面', 'Desktop'), L('顯示桌面', 'Show the desktop')],
+      Space: ['w', L('切換語言', 'Input lang'), L('切換輸入語言', 'Switch input language')],
     },
   };
   const HELD = { alt: ['Alt'], altshift: ['Alt', 'Shift'], resize: [], win: ['Win'] };
   const PREFIX = { alt: ['Alt'], altshift: ['Alt', 'Shift'], resize: [], win: ['Win'] };
   const HINT = {
-    alt: '按住 Alt 再按彩色按鍵。',
-    altshift: '按住 Alt + Shift：搬移視窗與系統操作。',
-    resize: '先按 Alt + R 進入調整模式，之後直接按 H J K L，不用再按住 Alt。',
-    win: 'Windows 內建快捷鍵，與 GlazeWM 搭配使用。',
+    alt: L('按住 Alt 再按彩色按鍵。', 'Hold Alt, then press a colored key.'),
+    altshift: L('按住 Alt + Shift：搬移視窗與系統操作。', 'Hold Alt + Shift: move windows and control the WM.'),
+    resize: L('先按 Alt + R 進入調整模式，之後直接按 H J K L，不用再按住 Alt。', 'Press Alt + R to enter resize mode, then just press H J K L — no need to hold Alt.'),
+    win: L('Windows 內建快捷鍵，與 GlazeWM 搭配使用。', 'Built-in Windows shortcuts that pair well with GlazeWM.'),
   };
+  const HOVER = L('滑鼠移到彩色按鍵上（手機請點擊）查看說明。', 'Hover a colored key (tap on mobile) to see what it does.');
   const COLOR = { a: '--a', b: '--b', c: '--c', d: '--d', r: '--r', w: '--w' };
   let mode = 'alt', selected = null;
   const kb = document.getElementById('kb'), detail = document.getElementById('detail');
 
   function showDetail(name) {
     const m = name && MAP[mode][name];
-    if (!m) { detail.innerHTML = `<span class="desc">${HINT[mode]}<small>滑鼠移到彩色按鍵上（手機請點擊）查看說明。</small></span>`; return; }
-    detail.innerHTML = `<span class="combo">${[...PREFIX[mode], name].map(x => `<kbd>${x}</kbd>`).join('')}</span><span class="desc">${m[2]}</span>`;
+    if (!m) { detail.innerHTML = `<span class="desc">${tr(HINT[mode])}<small>${tr(HOVER)}</small></span>`; return; }
+    detail.innerHTML = `<span class="combo">${[...PREFIX[mode], name].map(x => `<kbd>${x}</kbd>`).join('')}</span><span class="desc">${tr(m[2])}</span>`;
   }
   function draw() {
     kb.innerHTML = '';
@@ -551,7 +629,7 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
         const key = mode === 'resize' && name === '`' ? 'Esc' : name;
         const el = document.createElement('div'); el.className = `k ${w}`;
         const m = MAP[mode][key];
-        el.innerHTML = `<span>${key}</span><small>${m ? m[1] : ''}</small>`;
+        el.innerHTML = `<span>${key}</span><small>${m ? tr(m[1]) : ''}</small>`;
         if (m) {
           el.classList.add('has'); el.style.background = `var(${COLOR[m[0]]})`;
           el.onmouseenter = () => showDetail(key);
@@ -568,12 +646,17 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
     b.classList.add('on'); mode = b.dataset.m; draw();
   });
   draw();
+  onLang.push(draw);
 
   /* ---------- copy buttons ---------- */
   document.querySelectorAll('pre .copy').forEach(btn => btn.onclick = () => {
     const text = [...btn.parentElement.childNodes].filter(n => n !== btn).map(n => n.textContent).join('').trim();
-    navigator.clipboard.writeText(text).then(() => { btn.textContent = '已複製'; setTimeout(() => btn.textContent = '複製', 1500); });
+    navigator.clipboard.writeText(text).then(() => { btn.textContent = tr(COPY.done); setTimeout(() => btn.textContent = tr(COPY.idle), 1500); });
   });
+  const COPY = { idle: L('複製', 'Copy'), done: L('已複製', 'Copied') };
+  onLang.push(() => document.querySelectorAll('pre .copy').forEach(b => b.textContent = tr(COPY.idle)));
+
+  applyLang();
 </script>
 </body>
 </html>

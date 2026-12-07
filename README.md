@@ -1,9 +1,11 @@
 # glazewm-config
 
+**繁體中文** | [English](README.en.md)
+
 一套可直接套用的 **GlazeWM + Zebar** 設定（Windows 平鋪視窗管理器），附 tiling WM 評估紀錄。
 針對繁體中文輸入法與多視窗並用的日常工作調整過。
 
-🌐 **網站：https://zac15987.github.io/glazewm-config/**（功能介紹、平鋪示範動畫、互動快捷鍵鍵盤、安裝步驟）
+🌐 **網站：https://zac15987.github.io/glazewm-config/**（功能介紹、平鋪示範動畫、互動快捷鍵鍵盤、安裝步驟；可切換中英文）
 
 > 需求：Windows 10/11、[GlazeWM](https://github.com/glzr-io/glazewm) 3.10.x（安裝時會一起裝 Zebar）。
 > 請勿安裝在產線機台的工控 PC 上：WM 會攔截視窗事件，可能干擾 HMI 全螢幕或置頂視窗。
@@ -135,7 +137,7 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"
 | [docs/setup-new-machine.md](docs/setup-new-machine.md) | 新電腦部署步驟、驗證清單、移除 |
 | [docs/tiling-wm-comparison.md](docs/tiling-wm-comparison.md) | GlazeWM / komorebi / FancyWM / FancyZones 比較與選擇理由 |
 | [docs/zebar-ime-indicator.md](docs/zebar-ime-indicator.md) | 輸入法指示器的設計、API、踩過的坑 |
-| [docs/cheatsheet.pdf](docs/cheatsheet.pdf) | 快捷鍵速查（A4 橫向兩頁：GlazeWM + Zebar、Windows 11）；原始檔 `docs/cheatsheet.html` |
+| [docs/cheatsheet.pdf](docs/cheatsheet.pdf) | 快捷鍵速查（A4 橫向兩頁：GlazeWM + Zebar、Windows 11）；原始檔 `docs/cheatsheet.html`；英文版 [cheatsheet.en.pdf](docs/cheatsheet.en.pdf) |
 | [CHANGELOG.md](CHANGELOG.md) | 變更紀錄 |
 | [CLAUDE.md](CLAUDE.md) | 維護流程與已知行為（給 Claude Code，也適合人看） |
 
@@ -159,7 +161,7 @@ zebar/my-bar/                自訂狀態列 → %USERPROFILE%\.glzr\zebar\my-ba
 tools/komorebi_to_glazewm.py 社群規則轉換
 tools/ime-watch/             輸入法指示器資料來源（C#）
 tools/glazewm-launcher/      開機自動啟動 launcher（C#）
-docs/                        文件
+docs/                        文件與網站（GitHub Pages）
 ```
 
 repo 裡的設定是**複本**，GlazeWM / Zebar 實際讀的是 `%USERPROFILE%\.glzr\` 底下的檔案。

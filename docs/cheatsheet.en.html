@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GlazeWM + Windows 11 Cheat Sheet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Source of docs/cheatsheet.en.pdf (A4 landscape, 2 pages). English version of cheatsheet.html; keep both in sync. Regenerate after editing (PowerShell, from repo root):
+  & "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" --headless --disable-gpu --no-pdf-header-footer `
+    --user-data-dir="$env:TEMP\cs-edge" --print-to-pdf="$PWD\docs\cheatsheet.en.pdf" `
+    "file:///$($PWD -replace '\\','/')/docs/cheatsheet.en.html"
+  A separate --user-data-dir keeps headless Edge from attaching to an already running Edge.
+-->
+<style>
+  @page { size: A4 landscape; margin: 0; }
+
+  :root {
+    --ink: #14161f;
+    --muted: #5b6075;
+    --line: #e3e5ee;
+    --paper: #ffffff;
+    --accent: #4b73ff;
+    --accent-2: #8a5cff;
+    --warn: #e5484d;
+    --cap-bg: #f4f5f9;
+    --cap-border: #c9ccd8;
+    --font: "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif;
+    --mono: "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: #2a2d3a; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    margin: 12mm auto;
+    background: var(--paper);
+    box-shadow: 0 10px 40px rgb(0 0 0 / 40%);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+
+  @media print {
+    html { background: none; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+  }
+
+  /* ---------- header ---------- */
+  header {
+    flex-shrink: 0;
+    position: relative;
+    background: radial-gradient(120% 220% at 0% 0%, #26315f 0%, #11131c 55%, #0b0c12 100%);
+    color: #fff;
+    padding: 6mm 10mm 5mm;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8mm;
+    overflow: hidden;
+  }
+  header::after {
+    /* tiling motif */
+    content: "";
+    position: absolute;
+    right: -6mm; top: -8mm;
+    width: 70mm; height: 40mm;
+    background:
+      linear-gradient(var(--accent), var(--accent)) 0 0 / 34mm 40mm no-repeat,
+      linear-gradient(var(--accent-2), var(--accent-2)) 36mm 0 / 34mm 19mm no-repeat,
+      linear-gradient(#2fd3a6, #2fd3a6) 36mm 21mm / 34mm 19mm no-repeat;
+    opacity: .18;
+    transform: skewX(-12deg);
+  }
+  .brand { position: relative; z-index: 1; }
+  .eyebrow {
+    font-size: 7.5pt;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: #9fb1ff;
+    font-weight: 600;
+  }
+  h1 {
+    font-size: 24pt;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    line-height: 1.1;
+    margin-top: 1mm;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, #7f9bff, #c09bff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub { font-size: 8.5pt; color: #c2c7da; margin-top: 1.5mm; }
+
+  .legend {
+    position: relative; z-index: 1;
+    display: flex; gap: 5mm; align-items: center;
+    font-size: 7.5pt; color: #c2c7da;
+  }
+  .legend .hjkl { display: grid; grid-template-columns: repeat(4, auto); gap: 1mm; align-items: center; }
+  .legend .hjkl span { font-size: 6.5pt; text-align: center; color: #9fb1ff; }
+  header kbd { background: #20263d; border-color: #3b4466; color: #fff; box-shadow: 0 1.5px 0 #3b4466; }
+
+  /* ---------- body grid ---------- */
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5mm 6mm;
+    padding: 6mm 10mm 3mm;
+    align-content: start;
+  }
+  .col { display: flex; flex-direction: column; gap: 5.5mm; }
+
+  section h2 {
+    font-size: 11pt;
+    font-weight: 800;
+    letter-spacing: .04em;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    padding-bottom: 1.2mm;
+    margin-bottom: 1mm;
+    border-bottom: 2px solid var(--ink);
+  }
+  section h2 .dot {
+    width: 3mm; height: 3mm; border-radius: .6mm;
+    background: var(--c, var(--accent));
+  }
+  section h2 small {
+    margin-left: auto;
+    font-weight: 500;
+    font-size: 7.5pt;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 40mm 1fr;
+    column-gap: 3mm;
+    align-items: center;
+    gap: 2mm;
+    padding: 1.3mm 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+  .row:last-child { border-bottom: 0; }
+  .row .k { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2mm .8mm; }
+  .row .d { line-height: 1.45; }
+  /* 說明文字與提示框裡夾的按鍵：縮小並加大行高，多行時才不會上下疊在一起 */
+  .row .d kbd, .row .d .ui, .callout kbd { font-size: 7.2pt; padding: .5mm 1.1mm; box-shadow: 0 1px 0 var(--cap-border); }
+  .row .d:has(kbd) { line-height: 1.95; }
+  .row .d small { color: var(--muted); font-size: 7.6pt; }
+  .row.wide { grid-template-columns: 1fr; }
+
+  kbd {
+    font-family: var(--mono);
+    font-size: 8pt;
+    font-weight: 600;
+    line-height: 1;
+    padding: 1mm 1.5mm;
+    min-width: 4.6mm;
+    text-align: center;
+    background: var(--cap-bg);
+    border: 1px solid var(--cap-border);
+    border-radius: 1mm;
+    box-shadow: 0 1.5px 0 var(--cap-border);
+    white-space: nowrap;
+  }
+  kbd.mod { background: #e9edff; border-color: #b7c4ff; box-shadow: 0 1.5px 0 #b7c4ff; color: #2b3fa8; }
+  .plus, .then { font-size: 7.5pt; color: var(--muted); }
+  .then { font-weight: 700; color: var(--accent); }
+  .ui {
+    font-family: var(--mono);
+    font-size: 8pt;
+    font-weight: 700;
+    padding: .9mm 1.5mm;
+    border-radius: 1mm;
+    /* 狀態列上可點的元素：深色，模仿實際的 Zebar 狀態列 */
+    background: #11131c;
+    color: #fff;
+    line-height: 1;
+  }
+  .mouse {
+    font-size: 6.8pt;
+    font-weight: 600;
+    padding: .7mm 1.4mm;
+    border-radius: 1mm;
+    border: 1px dashed var(--cap-border);
+    color: var(--muted);
+  }
+
+  .note {
+    font-size: 7.8pt;
+    line-height: 1.4;
+    color: var(--muted);
+    margin-top: 1mm;
+  }
+  .callout {
+    border-left: 3px solid var(--warn);
+    background: #fff4f4;
+    padding: 2.2mm 3mm;
+    font-size: 8.2pt;
+    line-height: 1.95;
+    border-radius: 0 1mm 1mm 0;
+  }
+  .callout b { color: var(--warn); }
+  .callout.tip { border-color: #2fb989; background: #effbf6; }
+  .callout.tip b { color: #1f8a64; }
+
+  /* bar mock */
+  .bar {
+    display: flex; align-items: center; gap: 1.2mm;
+    background: #0d0f17;
+    color: #fff;
+    border-radius: 1.2mm;
+    padding: 1.5mm 2mm;
+    font-family: var(--mono);
+    font-size: 8pt;
+    margin: 1mm 0 1.5mm;
+  }
+  .bar .ws { padding: .6mm 1.6mm; border-radius: .6mm; background: rgb(255 255 255 / 10%); }
+  .bar .ws.on { background: var(--accent); color: #fff; }
+  .bar .sp { flex: 1; }
+  .bar .dim { color: #8d93ab; }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 2mm 10mm 4mm;
+    font-size: 6.5pt;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    margin: 0 10mm;
+    padding-left: 0; padding-right: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1: GlazeWM ======================= -->
+<div class="page">
+  <header>
+    <div class="brand">
+      <div class="eyebrow">Tiling Window Manager · Cheat Sheet</div>
+      <h1><em>GlazeWM</em> + Zebar</h1>
+      <div class="sub">For the glazewm-config setup · every GlazeWM shortcut starts with <b>Alt</b>; add <b>Shift</b> to move things or control the WM</div>
+    </div>
+    <div class="legend">
+      <div>Directions</div>
+      <div class="hjkl">
+        <kbd>H</kbd><kbd>J</kbd><kbd>K</kbd><kbd>L</kbd>
+        <span>←</span><span>↓</span><span>↑</span><span>→</span>
+      </div>
+      <div>or the<br>arrow keys ← ↓ ↑ →</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section style="--c: var(--accent)">
+        <h2><span class="dot"></span>Focus &amp; move</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>H J K L</kbd></div><div class="d">Focus the window left / down / up / right</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>H J K L</kbd></div><div class="d">Move the window that way<br><small>can slot above / below other windows</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>Space</kbd></div><div class="d">Switch focus between tiled ↔ floating</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>V</kbd></div><div class="d">Split direction for the <b>next</b> window<br><small>side-by-side ↔ stacked</small></div></div>
+      </section>
+
+      <section style="--c: #2fd3a6">
+        <h2><span class="dot"></span>Window state</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>Space</kbd></div><div class="d">Floating ↔ tiled (centered when floating)</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>T</kbd></div><div class="d">Back to tiled</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>F</kbd></div><div class="d">Fullscreen</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>M</kbd></div><div class="d">Minimize</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>Q</kbd></div><div class="d">Close window</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>Enter</kbd></div><div class="d">Open Windows Terminal</div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section style="--c: var(--accent-2)">
+        <h2><span class="dot"></span>Workspace<small>1 ~ 9</small></h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>1</kbd><span class="plus">~</span><kbd>9</kbd></div><div class="d">Go to workspace N<br><small>unused number = new empty workspace</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>1</kbd><span class="plus">~</span><kbd>9</kbd></div><div class="d">Send the window to workspace N and follow</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>D</kbd></div><div class="d">Back to the previous workspace</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>A</kbd><span class="plus">/</span><kbd>S</kbd></div><div class="d">Previous / next workspace with windows</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>A F D S</kbd></div><div class="d">Move the workspace to the left / right / up / down monitor<br><small>multi-monitor only</small></div></div>
+        <p class="note">Empty workspaces disappear when you leave them; only ones with windows stay on the bar.</p>
+      </section>
+
+      <section style="--c: #ffb224">
+        <h2><span class="dot"></span>Resize</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>U</kbd><span class="plus">/</span><kbd>P</kbd></div><div class="d">Width −2% / +2%</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>I</kbd><span class="plus">/</span><kbd>O</kbd></div><div class="d">Height −2% / +2%</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>R</kbd></div><div class="d"><b>Resize mode</b>: <kbd>H</kbd><kbd>L</kbd> width −/+, <kbd>J</kbd><kbd>K</kbd> height −/+<br><small>press repeatedly; <kbd>Esc</kbd> / <kbd>Enter</kbd> exits</small></div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section style="--c: var(--warn)">
+        <h2><span class="dot"></span>WM control</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>P</kbd></div><div class="d"><b>Pause / resume</b> GlazeWM<br><small>for shortcut conflicts and games</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>R</kbd></div><div class="d">Reload the config</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>W</kbd></div><div class="d">Redraw (when the layout looks off)</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>E</kbd></div><div class="d">Exit GlazeWM</div></div>
+        <div class="callout" style="margin-top:1.5mm"><b>⚠ Don't pause with Alt+Shift+E</b>: windows on other workspaces stay hidden and must be closed and reopened. To pause, use <kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><kbd>P</kbd>.</div>
+      </section>
+
+      <section style="--c: #11131c">
+        <h2><span class="dot"></span>Zebar status bar<small>mouse</small></h2>
+        <div class="bar">
+          <span class="ws on">1</span><span class="ws">2</span><span class="dim">+</span>
+          <span class="sp"></span>
+          <span>⇄</span><span class="dim">⌨</span><span>注 英</span><span class="dim">‹</span>
+        </div>
+        <div class="row"><div class="k"><span class="ui">1</span><span class="ui">2</span></div><div class="d">Click to switch workspace</div></div>
+        <div class="row"><div class="k"><span class="ui">+</span></div><div class="d">Open an empty workspace</div></div>
+        <div class="row"><div class="k"><span class="ui">⇄</span></div><div class="d">Same as <kbd class="mod">Alt</kbd><kbd>V</kbd>: toggle split direction</div></div>
+        <div class="row"><div class="k"><span class="ui">⌨ 注 中</span></div><div class="d">Input method (Zhuyin / Cangjie / EN) + 中/英 mode</div></div>
+        <div class="row"><div class="k"><span class="ui">‹</span></div><div class="d">Expand the system tray; clicks work as on the taskbar<br><small>collapses 3 s after the mouse leaves</small></div></div>
+        <div class="row"><div class="k"><span class="ui">PAUSED</span></div><div class="d">Paused; click to resume</div></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>Config: %USERPROFILE%\.glzr\glazewm\config.yaml · press Alt+Shift+R after editing</span>
+    <span>github.com/zac15987/glazewm-config · 1 / 2</span>
+  </footer>
+</div>
+
+<!-- ======================= PAGE 2: Windows ======================= -->
+<div class="page">
+  <header>
+    <div class="brand">
+      <div class="eyebrow">Productivity · Cheat Sheet</div>
+      <h1><em>Windows 11</em> shortcuts</h1>
+      <div class="sub">Selected built-in shortcuts · <span class="then" style="color:#9fb1ff">→</span> means press in sequence (release, then press the next)</div>
+    </div>
+    <div class="legend">
+      <div><kbd>Win</kbd> = Windows key</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section style="--c: var(--warn)">
+        <h2><span class="dot"></span>Power &amp; account</h2>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd>X</kbd><span class="then">→</span><kbd>U</kbd><span class="then">→</span><kbd>U</kbd></div><div class="d"><b>Shut down</b></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd>X</kbd><span class="then">→</span><kbd>U</kbd><span class="then">→</span><kbd>R</kbd></div><div class="d">Restart</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd>X</kbd><span class="then">→</span><kbd>U</kbd><span class="then">→</span><kbd>S</kbd></div><div class="d">Sleep</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd>X</kbd><span class="then">→</span><kbd>U</kbd><span class="then">→</span><kbd>I</kbd></div><div class="d">Sign out</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>L</kbd></div><div class="d"><b>Lock</b> (every time you leave your desk)</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>X</kbd></div><div class="d">Power user menu: Device Manager, Disk Management, Terminal (Admin)…</div></div>
+      </section>
+
+      <section style="--c: var(--accent)">
+        <h2><span class="dot"></span>Open tools</h2>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>E</kbd></div><div class="d">File Explorer</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>R</kbd></div><div class="d">Run <small>(cmd, services.msc, devmgmt.msc…)</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>I</kbd></div><div class="d">Settings</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>Esc</kbd></div><div class="d"><b>Task Manager</b></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>Space</kbd></div><div class="d">PowerToys Command Palette</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">→</span><span class="d" style="font-size:6.8pt">type</span></div><div class="d">Search and open apps / settings</div></div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section style="--c: #2fd3a6">
+        <h2><span class="dot"></span>Screenshots &amp; clipboard</h2>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>S</kbd></div><div class="d"><b>Snip</b> a screen region</div></div>
+        <div class="row"><div class="k"><kbd>PrtSc</kbd></div><div class="d">Snipping Tool <small>(Win 11)</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>PrtSc</kbd></div><div class="d"><b>Active window</b> → clipboard</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>V</kbd></div><div class="d"><b>Clipboard history</b>, pinnable</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>.</kbd></div><div class="d">Emoji and symbols (°, ±, Ω)</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>V</kbd></div><div class="d">Paste as plain text</div></div>
+      </section>
+
+      <section style="--c: var(--accent-2)">
+        <h2><span class="dot"></span>System panels</h2>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>A</kbd></div><div class="d">Quick settings (Wi-Fi, sound)</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>N</kbd></div><div class="d">Notifications &amp; calendar</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>B</kbd></div><div class="d">Focus the system tray<br><small><kbd>Enter</kbd> open · <kbd>Shift</kbd><kbd>F10</kbd> menu</small></div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>P</kbd></div><div class="d">Project / extend displays</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>B</kbd></div><div class="d">Reset graphics driver</div></div>
+      </section>
+
+      <section>
+        <div class="callout"><b>Taken by GlazeWM</b>: <kbd class="mod">Alt</kbd><kbd>Enter</kbd>, <kbd class="mod">Alt</kbd><kbd>Space</kbd>, <kbd class="mod">Alt</kbd><kbd>F</kbd>. Pause with <kbd class="mod">Alt</kbd><kbd class="mod">Shift</kbd><kbd>P</kbd> to use them.</div>
+      </section>
+
+    </div>
+
+    <div class="col">
+      <section style="--c: #ff6fae">
+        <h2><span class="dot"></span>File Explorer</h2>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><span class="plus">+</span><kbd>L</kbd></div><div class="d">Address bar: type a path, or <code>cmd</code> to open a terminal here</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>↑</kbd></div><div class="d">Up one folder</div></div>
+        <div class="row"><div class="k"><kbd>F2</kbd></div><div class="d">Rename</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>N</kbd></div><div class="d">New folder</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>C</kbd></div><div class="d">Copy full path</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>Del</kbd></div><div class="d">Delete permanently (skip the Recycle Bin)</div></div>
+      </section>
+
+      <section style="--c: var(--accent)">
+        <h2><span class="dot"></span>Text editing · general</h2>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><span class="plus">+</span><kbd>←</kbd><kbd>→</kbd></div><div class="d">Move the cursor word by word</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><span class="plus">+</span><kbd>Backspace</kbd></div><div class="d">Delete the previous word</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><kbd class="mod">Shift</kbd><span class="plus">+</span><kbd>T</kbd></div><div class="d">Browser: reopen the last closed tab</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Ctrl</kbd><span class="plus">+</span><kbd>W</kbd></div><div class="d">Close tab</div></div>
+      </section>
+
+      <section style="--c: #ffb224">
+        <h2><span class="dot"></span>Input methods</h2>
+        <div class="row"><div class="k"><kbd class="mod">Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">/</span><kbd class="mod">Win</kbd><kbd>Space</kbd></div><div class="d">Switch input language (中 ↔ EN)</div></div>
+        <div class="row"><div class="k"><kbd>Shift</kbd></div><div class="d">Chinese / English mode inside Zhuyin / Cangjie</div></div>
+        <div class="row"><div class="k"><kbd class="mod">Win</kbd><span class="plus">+</span><kbd>H</kbd></div><div class="d">Voice typing</div></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>Built-in Windows 11 shortcuts · some depend on version and app</span>
+    <span>github.com/zac15987/glazewm-config · 2 / 2</span>
+  </footer>
+</div>
+
+</body>
+</html>
