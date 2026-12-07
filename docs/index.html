@@ -168,7 +168,7 @@
   .yes { color: var(--c); } .no { color: var(--r); }
 
   /* tips */
-  .tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .tips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .tip { border: 1px solid var(--line); border-radius: 14px; padding: 22px; background: var(--panel); }
   .tip.warn { border-color: rgb(255 90 95 / 40%); background: linear-gradient(rgb(255 90 95 / 6%), transparent); }
   .tip h3 { font-size: 16px; margin-bottom: 8px; }
@@ -376,6 +376,7 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
     <div class="tips">
       <div class="tip warn rv"><div data-en="<h3>Pause with <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>P</kbd></h3><p>Don't use <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>E</kbd> (exit) to pause: windows on other workspaces stay hidden and have to be closed and reopened. For games or shortcut conflicts, just pause.</p>"><h3>暫停用 <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>P</kbd></h3><p>不要用 <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>E</kbd>（結束）來暫停：其他 workspace 的視窗會卡在隱藏狀態，只能關掉重開。玩遊戲或遇到快捷鍵衝突時，用暫停就好。</p></div></div>
       <div class="tip rv"><div data-en="<h3>Some Alt shortcuts are taken</h3><p>GlazeWM shortcuts are global: <kbd>Alt</kbd> <kbd>Enter</kbd> (properties), <kbd>Alt</kbd> <kbd>Space</kbd> (window menu) and <kbd>Alt</kbd> <kbd>F</kbd> now do GlazeWM things.</p>"><h3>有些 Alt 快捷鍵會被接管</h3><p>GlazeWM 的快捷鍵是全域的，<kbd>Alt</kbd> <kbd>Enter</kbd>（內容）、<kbd>Alt</kbd> <kbd>Space</kbd>（視窗選單）、<kbd>Alt</kbd> <kbd>F</kbd> 會改成 GlazeWM 的功能。</p></div></div>
+      <div class="tip rv"><div data-en="<h3>Three columns → left + right stacked</h3><p>Focus the <b>middle</b> window and press <kbd>Alt</kbd> <kbd>V</kbd> &mdash; it becomes its own stack, nothing moves yet. Then focus the <b>right</b> window and press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>H</kbd>: it moves under the middle one. (If you press <kbd>Alt</kbd> <kbd>V</kbd> on the right window and then move it, the two just swap.)</p>"><h3>三欄改成「左一、右上下」</h3><p>焦點<b>中間</b>視窗按 <kbd>Alt</kbd> <kbd>V</kbd>，它自成上下一組，畫面還不會變；再焦點<b>右邊</b>視窗按 <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>H</kbd>，它會搬到中間視窗下方。（如果是對右邊視窗按 <kbd>Alt</kbd> <kbd>V</kbd> 再搬，只會跟中間互換位置。）</p></div></div>
       <div class="tip rv"><div data-en="<h3>Layouts aren't restored on reboot</h3><p>GlazeWM has no session restore; after a reboot windows don't return to their workspaces. Giving each workspace a fixed purpose (1 for code, 2 for the browser…) helps a lot.</p>"><h3>重開機不會還原排版</h3><p>GlazeWM 沒有工作階段還原，重開機後視窗不會回到原本的 workspace。習慣把固定用途放在固定編號（例如 1 寫程式、2 瀏覽器）會好很多。</p></div></div>
     </div>
   </div>
@@ -544,7 +545,7 @@ Start-Process "C:\Program Files\glzr.io\GlazeWM\glazewm.exe"</pre>
       K: ['a', L('焦點 ↑', 'Focus ↑'), L('焦點移到上面的視窗', 'Focus the window above')],
       L: ['a', L('焦點 →', 'Focus →'), L('焦點移到右邊的視窗', 'Focus the window to the right')],
       Space: ['a', L('平鋪 ↔ 浮動 焦點', 'Tiled ↔ floating focus'), L('在平鋪視窗與浮動視窗之間切換焦點', 'Switch focus between tiled and floating windows')],
-      V: ['d', L('切換分割方向', 'Toggle split'), L('下一個開啟的視窗改成左右分割或上下分割', 'The next window splits side-by-side or stacked')],
+      V: ['d', L('切換分割方向', 'Toggle split'), L('下一個開啟的視窗改成左右分割或上下分割。已排好的三欄要改成「左一、右上下」：焦點中間視窗按 Alt + V，再焦點右邊視窗按 Alt + Shift + H', 'The next window splits side-by-side or stacked. To turn three columns into left + right stacked: focus the middle window, press Alt + V, then focus the right window and press Alt + Shift + H')],
       T: ['d', L('切回平鋪', 'Tile again'), L('把浮動或全螢幕的視窗放回格子裡', 'Put a floating or fullscreen window back into the grid')],
       F: ['d', L('全螢幕', 'Fullscreen'), L('切換全螢幕', 'Toggle fullscreen')],
       M: ['d', L('最小化', 'Minimize'), L('最小化目前視窗', 'Minimize the current window')],
