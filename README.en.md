@@ -5,7 +5,7 @@
 A ready-to-use **GlazeWM + Zebar** setup (a tiling window manager for Windows), plus notes from evaluating tiling WMs.
 Tuned for daily work with many windows and Traditional Chinese input methods.
 
-🌐 **Website: https://zac15987.github.io/glazewm-config/?lang=en** (features, tiling demo, interactive shortcut keyboard, install steps)
+🌐 **Website: [zac15987.github.io/glazewm-config](https://zac15987.github.io/glazewm-config/?lang=en)** (features, tiling demo, interactive shortcut keyboard, install steps)
 
 > Requirements: Windows 10/11, [GlazeWM](https://github.com/glzr-io/glazewm) 3.10.x (Zebar is installed with it).
 > Don't install it on production-line industrial PCs: the WM hooks window events and can interfere with fullscreen or always-on-top HMI windows.
